@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DesaFinando · ¡El talento es opcional!</title>
-<meta name="description" content="DesaFinando: una voz sintética hecha de aire que habla, canta tus canciones y forma un coro con archivos MIDI.">
+<meta name="claude:search" content="DesaFinando es una voz sintética hecha de aire: un tracto vocal simulado que habla texto en español, canta letras sobre melodías, canta sobre un MP3, interpreta archivos MIDI como coro, hace beatbox y se toca en vivo con un mapa de vocales y teclado. Tiene un diseño morado oscuro con acentos amarillos, íconos ilustrados, un logo con un cantante y un corte animado de la cabeza. Parecido a Pink Trombone o a un karaoke con voz robótica.">
+<meta name="description" content="DesaFinando: una voz sintética hecha de aire que habla, canta tus canciones, forma un coro MIDI, hace beatbox y se toca en vivo.">
 <meta name="author" content="Vibarachokit (Ibar Araya) · Estudio Creativo Vibarachokit">
 <meta name="theme-color" content="#120a26">
 <link rel="manifest" href="manifest.json">
@@ -51,8 +52,8 @@ h1 span { color: var(--accent); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; }
 .label { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.tabs { display: flex; gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 11px; margin-bottom: 16px; }
-.tab { flex: 1; border: 0; background: transparent; color: var(--muted); border-radius: 8px; padding: 8px 10px; font: 600 14px "Instrument Sans", sans-serif; cursor: pointer; }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 11px; margin-bottom: 16px; }
+.tab { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 0; background: transparent; color: var(--muted); border-radius: 8px; padding: 8px 10px; font: 600 14px "Instrument Sans", sans-serif; cursor: pointer; }
 .tab.on { background: var(--panel); color: var(--ink); box-shadow: 0 1px 0 var(--line), 0 0 0 1px var(--line); }
 textarea { width: 100%; min-height: 108px; resize: vertical; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 12px; font: 500 17px/1.45 "Instrument Sans", sans-serif; }
 #lyrics { min-height: 120px; font-size: 15px; }
@@ -112,6 +113,27 @@ canvas { display: block; width: 100%; }
 .part .vol input[type=range] { flex: 1; }
 .part .vol input[type=text] { flex: 2; min-width: 0; }
 @media (max-width: 520px) { .part { grid-template-columns: auto minmax(0, 1fr) auto; } .part .oct { grid-column: 2; } }
+#vpad { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); touch-action: none; cursor: crosshair; margin-top: 4px; }
+.keys { position: relative; height: 118px; margin-top: 12px; user-select: none; -webkit-user-select: none; touch-action: none; }
+.keys div { position: absolute; top: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; line-height: 1.3; text-align: center; font: 500 10px "IBM Plex Mono", monospace; padding-bottom: 5px; cursor: pointer; }
+.keys .w { bottom: 0; border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 0 0 6px 6px; }
+.keys .b { height: 60%; background: var(--ink); color: var(--panel); border-radius: 0 0 4px 4px; z-index: 2; }
+.keys .on { background: var(--accent) !important; color: var(--panel) !important; border-color: var(--accent) !important; }
+.inline { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+select.inp { background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font: 500 13px "Instrument Sans", sans-serif; }
+.pads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pad { min-height: 62px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 600 14px "Instrument Sans", sans-serif; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: background .08s, border-color .08s; }
+.pad small { font: 400 11px "IBM Plex Mono", monospace; color: var(--muted); }
+.pad.hit { background: var(--accent-soft); border-color: var(--accent); }
+.seq { display: grid; grid-template-columns: 74px repeat(16, minmax(0, 1fr)); gap: 3px; margin-top: 14px; }
+.seq .rl { font: 500 11px "IBM Plex Mono", monospace; color: var(--muted); align-self: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seq button { aspect-ratio: 1; min-width: 0; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); padding: 0; cursor: pointer; }
+.seq button.q { border-color: var(--muted); }
+.seq button.on { background: var(--accent); border-color: var(--accent); }
+.seq button.now { box-shadow: 0 0 0 2px var(--hot) inset; }
+details.adv { margin-top: 14px; }
+details.adv summary { cursor: pointer; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.btn.rec { border-color: var(--hot); color: var(--hot); }
 .bar { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 10px; }
 .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .1s; }
 /* ===== DesaFinando — tema de marca ===== */
@@ -245,6 +267,40 @@ dialog#help::backdrop { background: rgba(10,4,26,.7); backdrop-filter: blur(3px)
   #roll { height: 130px; } #spec { height: 110px; }
 }
 :root[data-theme="light"] .brand .logo, :root[data-theme="light"] .hd .hlogo { background: radial-gradient(120% 120% at 50% 30%, #2a1556, #140a2c); border-radius: 22px; padding: 6px 10px; box-shadow: 0 10px 30px rgba(80,40,160,.25); filter: none; }
+
+/* ===== piezas nuevas con el estilo DesaFinando ===== */
+.tab span { overflow: hidden; text-overflow: ellipsis; }
+img.si { width: 26px; height: 26px; flex: none; }
+.check img.si { width: 30px; height: 30px; margin: -6px 0; }
+.inline .check { gap: 8px; }
+.label > span:first-child { min-width: 0; flex-wrap: wrap; }
+#rollLbl { display: contents; }
+#vpad { border-radius: 14px; border-color: color-mix(in srgb, var(--glow) 45%, var(--line)); }
+.keys .w { background: #fbf8ff; color: #6c5d8c; border-color: #cfc3ea; }
+.keys .b { background: #24163f; color: #f6efff; }
+.keys .on { background: var(--accent) !important; color: #1b0f33 !important; box-shadow: 0 0 14px var(--accent-soft); }
+:root[data-theme="light"] .keys .on { color: #fff !important; }
+.pad { border-radius: 16px; font-family: "Fredoka", sans-serif; font-size: 15px; gap: 4px; }
+.pad img { width: 34px; height: 34px; }
+.pad.hit { box-shadow: 0 0 0 1px var(--accent), 0 0 18px var(--accent-soft); }
+.seq button { border-radius: 5px; }
+.seq button.on { box-shadow: 0 0 8px var(--accent-soft); }
+.seq button.now { box-shadow: 0 0 0 2px var(--pink) inset; }
+.seq .rl { font-family: "Fredoka", sans-serif; font-size: 12px; }
+select.inp { font-family: "Fredoka", sans-serif; border-radius: 12px; }
+details.adv summary { font-family: "Fredoka", sans-serif; font-size: 12.5px; letter-spacing: .04em; font-weight: 600; display: flex; align-items: center; gap: 8px; list-style: none; }
+details.adv summary::-webkit-details-marker { display: none; }
+details.adv summary img { width: 30px; height: 30px; margin: -6px 0; }
+details.adv summary::after { content: "▾"; transition: transform .15s; }
+details.adv[open] summary::after { transform: rotate(180deg); }
+.btn.rec { border-color: var(--hot); color: var(--hot); box-shadow: 0 0 14px rgba(255,95,168,.35); }
+.btn.primary.rec { background: linear-gradient(135deg, #ff5fa8, #b14dff); color: #fff; }
+@media (max-width: 560px) {
+  .actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .actions .btn span { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .seq { grid-template-columns: 58px repeat(16, minmax(0, 1fr)); gap: 2px; }
+  .pads { gap: 6px; } .pad { min-height: 64px; font-size: 13.5px; }
+}
 </style>
 </head>
 <body>
@@ -263,9 +319,12 @@ dialog#help::backdrop { background: rgba(10,4,26,.7); backdrop-filter: blur(3px)
   <div class="grid">
     <section class="panel">
       <div class="tabs" role="tablist">
-        <button class="tab on" data-mode="speak"><img src="assets/ic/estilo.webp" alt=""><span>Hablar texto</span></button>
-        <button class="tab" data-mode="sing"><img src="assets/ic/cantar.webp" alt=""><span>Cantar canción</span></button>
+        <button class="tab on" data-mode="speak"><img src="assets/ic/estilo.webp" alt=""><span>Hablar</span></button>
+        <button class="tab" data-mode="tune"><img src="assets/ic/cantar.webp" alt=""><span>Cantar letra</span></button>
+        <button class="tab" data-mode="sing"><img src="assets/ic/cargar.webp" alt=""><span>Cantar MP3</span></button>
         <button class="tab" data-mode="midi"><img src="assets/ic/coro.webp" alt=""><span>Coro MIDI</span></button>
+        <button class="tab" data-mode="play"><img src="assets/ic/synth.webp" alt=""><span>Tocar</span></button>
+        <button class="tab" data-mode="beat"><img src="assets/ic/efectos.webp" alt=""><span>Beatbox</span></button>
       </div>
 
       <!-- HABLAR -->
@@ -317,10 +376,61 @@ dialog#help::backdrop { background: rgba(10,4,26,.7); backdrop-filter: blur(3px)
         </div>
       </div>
 
+      <!-- CANTAR LETRA -->
+      <div id="tunePanel" class="hidden">
+        <div class="label"><span><img class="si" src="assets/ic/acordes.webp" alt="">Letra · una línea por frase</span><span id="tsyl"></span></div>
+        <textarea id="tlyrics" spellcheck="false">Soy una voz hecha de aire
+canto con lengua y con labios
+cada nota es un soplido
+que se vuelve una canción</textarea>
+        <div class="inline">
+          <label class="check" style="color:var(--ink)"><img class="si" src="assets/ic/cantar.webp" alt="">Melodía <select class="inp" id="tune"></select></label>
+        </div>
+        <div class="sliders" style="margin-top:12px">
+          <div class="sl"><label><span><img class="si" src="assets/ic/velocidad.webp" alt="">Tempo</span><b id="vTbpm"></b></label><input type="range" id="tbpm" min="50" max="180" step="1" value="100"></div>
+          <div class="sl"><label><span><img class="si" src="assets/ic/afinacion.webp" alt="">Tonalidad</span><b id="vTkey"></b></label><input type="range" id="tkey" min="-7" max="7" step="1" value="0"></div>
+        </div>
+        <p class="hint">Cada línea de la letra se canta sobre una frase de la melodía; si hay más líneas que frases, la melodía vuelve a empezar. Todas las melodías son originales salvo «Estrellita», que es tradicional.</p>
+      </div>
+
+      <!-- TOCAR EN VIVO -->
+      <div id="playPanel" class="hidden">
+        <div class="label"><span><img class="si" src="assets/ic/fonetica.webp" alt="">Mapa de vocales · arrastra</span><span id="plive">sonido apagado</span></div>
+        <canvas id="vpad"></canvas>
+        <div class="sliders" style="margin-top:12px">
+          <div class="sl"><label><span><img class="si" src="assets/ic/fonetica.webp" alt="">Labios</span><b id="vPlips"></b></label><input type="range" id="plips" min="0" max="1" step="0.01" value="0"></div>
+          <div class="sl"><label><span><img class="si" src="assets/ic/estilo.webp" alt="">Velo (nasal)</span><b id="vPvel"></b></label><input type="range" id="pvel" min="0" max="0.7" step="0.01" value="0"></div>
+          <div class="sl"><label><span><img class="si" src="assets/ic/afinacion.webp" alt="">Deslizamiento</span><b id="vPglide"></b></label><input type="range" id="pglide" min="0.01" max="0.5" step="0.01" value="0.06"></div>
+          <div class="sl" style="display:flex;align-items:flex-end"><label class="check"><input type="checkbox" id="pdrone"> voz sostenida (sin teclas)</label></div>
+        </div>
+        <div class="keys" id="keys"></div>
+        <div class="inline">
+          <button class="btn small ibtn" id="pmidi"><img src="assets/ic/synth.webp" alt=""><span>Conectar teclado MIDI</span></button>
+          <span class="songinfo" id="pmidiInfo" style="margin:0">Teclas del computador: A W S E D F T G Y H U J K · Z/X cambian de octava</span>
+        </div>
+      </div>
+
+      <!-- BEATBOX -->
+      <div id="beatPanel" class="hidden">
+        <div class="label"><span><img class="si" src="assets/ic/efectos.webp" alt="">Pads · teclas 1–6</span><span></span></div>
+        <div class="pads" id="pads"></div>
+        <div class="inline">
+          <label class="check" style="color:var(--ink)"><img class="si" src="assets/ic/acordes.webp" alt="">Patrón <select class="inp" id="bpat"></select></label>
+          <button class="btn small" id="bclear">Limpiar</button>
+        </div>
+        <div class="seq" id="seq"></div>
+        <div class="sliders" style="margin-top:12px">
+          <div class="sl"><label><span><img class="si" src="assets/ic/velocidad.webp" alt="">Tempo</span><b id="vBbpm"></b></label><input type="range" id="bbpm" min="60" max="180" step="1" value="96"></div>
+          <div class="sl"><label><span><img class="si" src="assets/ic/acordes.webp" alt="">Compases</span><b id="vBbars"></b></label><input type="range" id="bbars" min="1" max="4" step="1" value="2"></div>
+        </div>
+        <p class="hint">Cada golpe es un gesto de la boca: el bombo es una «p» explosiva, la caja una «k» con soplido, el hi-hat una «ts». El ritmo se repite hasta que lo detengas; si cambias la grilla mientras suena, se vuelve a armar solo.</p>
+      </div>
+
       <div class="actions">
         <button class="btn primary ibtn" id="play"><img src="assets/ic/play.webp" alt=""><span>Hablar</span></button>
         <button class="btn ibtn" id="stop" disabled><img src="assets/ic/detener.webp" alt=""><span>Detener</span></button>
         <button class="btn ibtn" id="dl" disabled><img src="assets/ic/descargar.webp" alt=""><span>Descargar</span></button>
+        <button class="btn ibtn" id="vid" disabled><img src="assets/ic/exportar.webp" alt=""><span>Video 9:16</span></button>
         <span class="status" id="status">listo</span>
       </div>
       <div class="bar"><i id="prog"></i></div>
@@ -333,6 +443,7 @@ dialog#help::backdrop { background: rgba(10,4,26,.7); backdrop-filter: blur(3px)
       <div class="label hidden" id="midiGlobalLbl" style="margin-top:18px"><span><img class="si" src="assets/ic/ajustes.webp" alt="">Ajustes comunes</span></div>
       <div class="label" id="voiceAdjLbl" style="margin-top:16px"><span><img class="si" src="assets/ic/ajustes.webp" alt="">Ajustes de voz</span></div>
       <div class="sliders" id="sliders"></div>
+      <details class="adv" id="advBox"><summary><img src="assets/ic/efectos.webp" alt="">Más controles de voz</summary><div class="sliders" id="advSliders"></div></details>
     </section>
 
     <section class="panel">
@@ -354,7 +465,7 @@ dialog#help::backdrop { background: rgba(10,4,26,.7); backdrop-filter: blur(3px)
       <canvas id="roll" class="hidden"></canvas>
       <canvas id="spec"></canvas>
     </div></div>
-    <p class="note">Nada de esto son grabaciones: cada sonido sale de una simulación de cuerdas vocales que empujan aire por un tubo de 44 secciones (faringe, lengua, labios) con una rama nasal. Al cantar, la melodía se extrae del archivo con el detector de tono YIN, se corta en notas, y la letra se divide en sílabas con reglas del español; las consonantes de cada sílaba caen justo antes de la nota, como hace un cantante.</p>
+    <p class="note">Nada de esto son grabaciones: cada sonido sale de una simulación de cuerdas vocales que empujan aire por un tubo de 44 secciones (faringe, lengua, labios) con una rama nasal. Al cantar, la letra se divide en sílabas con reglas del español y las consonantes de cada sílaba caen justo antes de la nota, como hace un cantante. En «Tocar», la misma simulación corre en tiempo real: el mapa de vocales mueve la lengua y el teclado mueve las cuerdas vocales.</p>
   </section>
 
   <footer class="credits">
@@ -368,12 +479,14 @@ dialog#help::backdrop { background: rgba(10,4,26,.7); backdrop-filter: blur(3px)
     <img class="hlogo" src="assets/logo.webp" alt="DesaFinando">
     <h2>Cómo se juega</h2>
     <ul>
-      <li><img src="assets/ic/estilo.webp" alt=""><span><b>Hablar texto:</b> escribe una frase y la voz la dice. Elige el estilo de voz y ajusta tono, velocidad y vibrato.</span></li>
-      <li><img src="assets/ic/cargar.webp" alt=""><span><b>Cantar canción:</b> carga un MP3 o WAV, elige un tramo y toca <b>Detectar melodía</b>.</span></li>
-      <li><img src="assets/ic/cantar.webp" alt=""><span>Escribe la letra y toca <b>Cantar</b>. La afinación automática decide cuánto “desafina”.</span></li>
-      <li><img src="assets/ic/coro.webp" alt=""><span><b>Coro MIDI:</b> carga un .mid y cada pista se canta con su propia voz.</span></li>
+      <li><img src="assets/ic/estilo.webp" alt=""><span><b>Hablar:</b> escribe una frase y la voz la dice. Elige el estilo de voz y ajusta tono, velocidad y vibrato.</span></li>
+      <li><img src="assets/ic/cantar.webp" alt=""><span><b>Cantar letra:</b> escribe una línea por frase, elige una melodía (Alegre, Melancólica, Épica…) y toca <b>Cantar</b>.</span></li>
+      <li><img src="assets/ic/cargar.webp" alt=""><span><b>Cantar MP3:</b> carga una canción, elige un tramo, toca <b>Detectar melodía</b> y escribe la letra. La afinación automática decide cuánto “desafina”.</span></li>
+      <li><img src="assets/ic/coro.webp" alt=""><span><b>Coro MIDI:</b> carga un .mid y cada pista se canta con su propia voz; la batería, en beatbox.</span></li>
+      <li><img src="assets/ic/synth.webp" alt=""><span><b>Tocar:</b> arrastra en el mapa de vocales y toca notas con el teclado (A W S E D F…, Z/X cambian de octava). <b>Grabar toma</b> guarda lo que toques.</span></li>
+      <li><img src="assets/ic/efectos.webp" alt=""><span><b>Beatbox:</b> pads con las teclas 1–6 y una grilla de 16 pasos con ritmos listos, como dembow o cumbia.</span></li>
       <li><img src="assets/ic/fonetica.webp" alt=""><span>El <b>corte sagital</b> muestra la lengua, los labios y el velo mientras suena.</span></li>
-      <li><img src="assets/ic/exportar.webp" alt=""><span><b>Descargar</b> guarda el resultado en WAV.</span></li>
+      <li><img src="assets/ic/exportar.webp" alt=""><span><b>Descargar</b> guarda el audio en WAV y <b>Video 9:16</b> arma un video vertical para reels.</span></li>
       <li><img src="assets/ic/tema.webp" alt=""><span>Cambia entre tema <b>oscuro y claro</b> con el botón de arriba.</span></li>
     </ul>
     <div class="plate"><img src="assets/vb-full.webp" alt="Estudio Creativo Vibarachokit"></div>
@@ -489,10 +602,10 @@ function wordToPhones(w) {
   const ph = [];
   for (let i = 0; i < w.length; i++) {
     const ch = w[i], nx = w[i + 1] || '';
-    const front = 'eiéí'.includes(nx);
+    const front = !!nx && 'eiéí'.includes(nx);
     if (isVowelCh(ch)) {
       if (ch === 'ü') { ph.push({ v: 'u' }); continue; }
-      if (ch === 'u' && i > 0 && (w[i - 1] === 'q' || w[i - 1] === 'g') && 'eiéí'.includes(nx)) continue;
+      if (ch === 'u' && i > 0 && (w[i - 1] === 'q' || w[i - 1] === 'g') && front) continue;
       ph.push({ v: ACC[ch] || ch, acc: !!ACC[ch] });
       continue;
     }
@@ -514,7 +627,7 @@ function wordToPhones(w) {
         else if (i === 0 || 'nls'.includes(w[i - 1])) ph.push({ c: 'R' });
         else ph.push({ c: 'r' });
         break;
-      case 'n': ph.push({ c: 'pbvm'.includes(nx) ? 'm' : 'n' }); break;
+      case 'n': ph.push({ c: nx && 'pbvm'.includes(nx) ? 'm' : 'n' }); break;
       default: if (C[ch]) ph.push({ c: ch });
     }
   }
@@ -767,106 +880,105 @@ function bandpass(fs, f, q) {
 }
 const tick = () => new Promise(r => setTimeout(r, 0));
 
-// ---------- Render (asíncrono, por bloques) ----------
-async function renderSegs(segs, opts, onProgress, job) {
-  const outFs = 48000, size = opts.size || 1, fs = Math.round(outFs * size);
-  const total = planGestures(segs) + 0.1;
-  const nSim = Math.ceil(total * fs), sim = new Float32Array(nSim);
-  const rng = makeRng(7919);
-  const aspF = bandpass(fs, 500, 0.5), lowF = bandpass(fs, 1200, 0.6), highF = bandpass(fs, 4800, 0.8);
-  const tense = opts.tense, lf = makeLF(tense), loud = Math.pow(tense, 0.25);
-  const baseF0 = opts.f0, vib = opts.vibrato, breath = opts.breath, track = opts.f0Track || null;
-
-  const R = new Float64Array(N), L = new Float64Array(N), jR = new Float64Array(N + 1), jL = new Float64Array(N + 1);
-  const refl = new Float64Array(N), A = new Float64Array(N), diam = Float64Array.from(segs[0].shape);
-  const nD = new Float64Array(NOSE_LEN), nA = new Float64Array(NOSE_LEN), nR = new Float64Array(NOSE_LEN), nL = new Float64Array(NOSE_LEN);
-  const njR = new Float64Array(NOSE_LEN + 1), njL = new Float64Array(NOSE_LEN + 1), nRefl = new Float64Array(NOSE_LEN);
-  for (let i = 0; i < NOSE_LEN; i++) { const x = 2 * i / NOSE_LEN; nD[i] = Math.min(1.9, x < 1 ? 0.4 + 1.6 * x : 0.5 + 1.5 * (2 - x)); nA[i] = nD[i] * nD[i]; }
-  for (let i = 2; i < NOSE_LEN; i++) nRefl[i] = (nA[i - 1] - nA[i]) / (nA[i - 1] + nA[i]);
-  const prevClosed = new Uint8Array(N), transients = [];
-  const frames = [], frameEvery = Math.round(fs * 0.01);
-  const kClose = 1 - Math.exp(-1 / (0.006 * fs)), kOpen = 1 - Math.exp(-1 / (0.013 * fs));
-  const kSlow = 1 - Math.exp(-1 / (0.015 * fs)), kF0 = 1 - Math.exp(-1 / ((track ? 0.022 : 0.035) * fs));
-  let f0s = baseF0;
-  if (track) { const k = track.findIndex(v => v > 0); if (k >= 0) f0s = track[k]; }
-  let velum = 0.01, voice = 0, lung = 0, noiseGain = 0, noiseIdx = 30, bright = 0.5;
-  let seg = 0, phase = 0, vibP = 0, lastYield = performance.now();
-  const gRefl = 0.75, lRefl = -0.85, fade = 0.999;
-
-  for (let n = 0; n < nSim; n++) {
-    if ((n & 4095) === 0 && performance.now() - lastYield > 35) {
-      if (onProgress) onProgress(n / nSim);
-      await tick(); lastYield = performance.now();
-      if (job && job.cancelled) throw new Error('cancel');
+// ---------- Simulador de voz (compartido: render y tiempo real) ----------
+// Recibe objetivos (forma del tracto, velo, voz, pulmón, ruido, F0) y avanza una muestra a la vez.
+class VoiceSim {
+  constructor(fs, opts) {
+    this.fs = fs;
+    this.rng = makeRng(7919);
+    this.aspF = bandpass(fs, 500, 0.5); this.lowF = bandpass(fs, 1200, 0.6); this.highF = bandpass(fs, 4800, 0.8);
+    this.R = new Float64Array(N); this.L = new Float64Array(N); this.jR = new Float64Array(N + 1); this.jL = new Float64Array(N + 1);
+    this.refl = new Float64Array(N); this.A = new Float64Array(N); this.diam = Float64Array.from(profile(NEUTRAL));
+    this.nD = new Float64Array(NOSE_LEN); this.nA = new Float64Array(NOSE_LEN); this.nR = new Float64Array(NOSE_LEN); this.nL = new Float64Array(NOSE_LEN);
+    this.njR = new Float64Array(NOSE_LEN + 1); this.njL = new Float64Array(NOSE_LEN + 1); this.nRefl = new Float64Array(NOSE_LEN);
+    for (let i = 0; i < NOSE_LEN; i++) { const x = 2 * i / NOSE_LEN; this.nD[i] = Math.min(1.9, x < 1 ? 0.4 + 1.6 * x : 0.5 + 1.5 * (2 - x)); this.nA[i] = this.nD[i] * this.nD[i]; }
+    for (let i = 2; i < NOSE_LEN; i++) this.nRefl[i] = (this.nA[i - 1] - this.nA[i]) / (this.nA[i - 1] + this.nA[i]);
+    this.prevClosed = new Uint8Array(N); this.transients = [];
+    this.kClose = 1 - Math.exp(-1 / (0.006 * fs)); this.kOpen = 1 - Math.exp(-1 / (0.013 * fs)); this.kSlow = 1 - Math.exp(-1 / (0.015 * fs));
+    this.setGlide(0.035);
+    // estado
+    this.velum = 0.01; this.voice = 0; this.lung = 0; this.noiseGain = 0; this.noiseIdx = 30; this.bright = 0.5;
+    this.f0s = opts.f0 || 120; this.phase = 0; this.vibP = 0; this.cyc = 0; this.jit = 1; this.shim = 1; this.cycAmp = 1; this.cycLen = 1;
+    this.gPrev = 0; this.gLp = 0;
+    this.thin = 0; this.open = 0; this.freq = this.f0s; this.intensity = 0;
+    // objetivos
+    this.tg = Float64Array.from(this.diam); this.velT = 0.01; this.voiceT = 0; this.lungT = 0;
+    this.ng = 0; this.nIdx = 30; this.nBright = 0.5; this.f0T = this.f0s;
+    this.setOpts(opts);
+  }
+  setGlide(sec) { this.kF0 = 1 - Math.exp(-1 / (Math.max(0.004, sec) * this.fs)); }
+  setOpts(o) {
+    this.tense = o.tense ?? 0.6; this.lf = makeLF(this.tense); this.loud = Math.pow(this.tense, 0.25);
+    this.vib = o.vibrato ?? 0.2; this.breath = o.breath ?? 0.1;
+    this.rough = o.rough ?? 0; this.fry = o.fry ?? 0; this.tilt = ((o.bright ?? 0.5) - 0.5) * 2;
+    this.twang = o.twang ?? 0; this.nasal = o.nasal ?? 0;
+  }
+  step() {
+    const fs = this.fs, diam = this.diam, tg = this.tg, rng = this.rng;
+    const tw = 1 - 0.62 * this.twang;
+    for (let i = 0; i < N; i++) {
+      let t = tg[i];
+      if (i >= 6 && i <= 9) t *= tw;
+      diam[i] += (t - diam[i]) * (t < diam[i] ? this.kClose : this.kOpen);
     }
-    const time = n / fs;
-    while (seg < segs.length - 1 && time >= segs[seg].start + segs[seg].dur) seg++;
-    const s = segs[seg], local = (time - s.start) / s.dur;
-
-    let shape = s.shape;
-    if (s.affric && local > 0.45) shape = s.fricShape;
-    if (s.tap && (local < 0.12 || local > 0.8)) shape = s.openShape;
-    if (s.trill && Math.sin(2 * Math.PI * 27 * (time - s.start)) < -0.2) shape = s.openShape;
-    for (let i = 0; i < N; i++) { const tg = shape[i]; diam[i] += (tg - diam[i]) * (tg < diam[i] ? kClose : kOpen); }
-    velum += ((s.velumLate && local > 0.55 ? s.velumLate : s.velum) - velum) * kSlow;
-    voice += (s.voice - voice) * (s.voice > voice ? kOpen : kClose);
-    lung += (s.lung - lung) * kSlow;
-
-    let ng = 0;
-    if (s.noise) {
-      noiseIdx = s.noise.index; bright = s.noise.bright;
-      if (!s.plosive) ng = s.noise.gain;
-      else if (s.affric && local > 0.45) ng = s.noise.gain;
-      else if (local > 0.85) ng = s.noise.gain;
+    const velT = this.velT + (this.voiceT > 0.5 ? this.nasal * 0.4 : 0);
+    this.velum += (velT - this.velum) * this.kSlow;
+    this.voice += (this.voiceT - this.voice) * (this.voiceT > this.voice ? this.kOpen : this.kClose);
+    this.lung += (this.lungT - this.lung) * this.kSlow;
+    if (this.nIdx != null) { this.noiseIdx = this.nIdx; this.bright = this.nBright; }
+    this.noiseGain += (this.ng - this.noiseGain) * this.kOpen;
+    this.f0s += (this.f0T - this.f0s) * this.kF0;
+    this.vibP += 1 / fs;
+    const vp = this.vibP, vib = this.vib;
+    let freq = this.f0s * (1 + vib * 0.014 * Math.sin(2 * Math.PI * 5.4 * vp) + 0.005 * Math.sin(2 * Math.PI * 1.9 * vp + 1.3) + 0.003 * Math.sin(2 * Math.PI * 0.7 * vp));
+    freq *= this.jit / this.cycLen;
+    this.freq = freq;
+    this.phase += freq / fs;
+    if (this.phase >= 1) {
+      this.phase -= 1; this.cyc++;
+      this.jit = 1 + this.rough * 0.045 * rng(); this.shim = 1 + this.rough * 0.35 * rng();
+      const odd = this.cyc & 1;
+      this.cycAmp = odd ? 1 - 0.8 * this.fry : 1; this.cycLen = odd ? 1 + 0.9 * this.fry : 1 - 0.2 * this.fry;
     }
-    const prv = segs[seg - 1];
-    if (prv && prv.plosive && prv.noise && !prv.affric && time - s.start < 0.03) {
-      noiseIdx = prv.noise.index; bright = prv.noise.bright; ng = prv.noise.gain * (1 - (time - s.start) / 0.03);
-    }
-    noiseGain += (ng - noiseGain) * kOpen;
-
-    let f0T;
-    if (track) {
-      const fi = time * 100, i0 = fi | 0, v0 = track[i0] || 0, v1 = track[i0 + 1] || 0;
-      const v = v0 && v1 ? v0 + (v1 - v0) * (fi - i0) : (v0 || v1);
-      f0T = v > 0 ? v : f0s;
-    } else f0T = baseF0 * (s.f0 || 1);
-    f0s += (f0T - f0s) * kF0;
-    vibP += 1 / fs;
-    const freq = f0s * (1 + vib * 0.014 * Math.sin(2 * Math.PI * 5.4 * vibP) + 0.005 * Math.sin(2 * Math.PI * 1.9 * vibP + 1.3) + 0.003 * Math.sin(2 * Math.PI * 0.7 * vibP));
-    phase += freq / fs; if (phase >= 1) phase -= 1;
-    const intensity = voice * lung;
+    const phase = this.phase, tense = this.tense;
+    const intensity = this.voice * this.lung; this.intensity = intensity;
     const vv = 0.1 + 0.2 * Math.max(0, Math.sin(2 * Math.PI * phase));
     const noiseMod = tense * intensity * vv + (1 - tense * intensity) * 0.3;
     const w = rng();
-    const asp = aspF(w) * (intensity * (1 - Math.sqrt(tense)) * noiseMod * 0.6 + breath * lung * 0.08);
-    const glottal = lf(phase) * intensity * loud + asp;
+    const asp = this.aspF(w) * (intensity * (1 - Math.sqrt(tense)) * noiseMod * 0.6 + this.breath * this.lung * 0.08);
+    let g = this.lf(phase) * intensity * this.loud * this.shim * this.cycAmp;
+    if (this.tilt > 0) { const d = g - this.gPrev; this.gPrev = g; g += this.tilt * 1.6 * d * (48000 / fs); }
+    else if (this.tilt < 0) { this.gLp += (g - this.gLp) * (1 + this.tilt * 0.88); g = this.gLp; }
+    const glottal = g + asp;
     const wn = rng();
-    const fric = lowF(wn) * (1 - bright) + highF(wn) * bright * 1.5;
+    const fric = this.lowF(wn) * (1 - this.bright) + this.highF(wn) * this.bright * 1.5;
 
+    const A = this.A, refl = this.refl, nA = this.nA, nRefl = this.nRefl;
     for (let i = 0; i < N; i++) A[i] = diam[i] * diam[i];
     for (let i = 1; i < N; i++) refl[i] = A[i] === 0 ? 0.999 : (A[i - 1] - A[i]) / (A[i - 1] + A[i]);
-    nA[0] = velum * velum;
+    nA[0] = this.velum * this.velum;
     nRefl[1] = (nA[0] - nA[1]) / (nA[0] + nA[1]);
     const sum = A[NOSE_START] + A[NOSE_START + 1] + nA[0];
     const rL = (2 * A[NOSE_START] - sum) / sum, rR = (2 * A[NOSE_START + 1] - sum) / sum, rN = (2 * nA[0] - sum) / sum;
-
+    const pc = this.prevClosed, trs = this.transients;
     for (let i = 2; i < N; i++) {
       const closed = diam[i] < 0.06 ? 1 : 0;
-      if (prevClosed[i] && !closed && lung > 0.5 && transients.length < 4) transients.push({ pos: i, t: 0 });
-      prevClosed[i] = closed;
+      if (pc[i] && !closed && this.lung > 0.5 && trs.length < 4) trs.push({ pos: i, t: 0 });
+      pc[i] = closed;
     }
     let thin = 0, open = 0;
-    if (noiseGain > 0.002) {
-      const ii = Math.round(noiseIdx);
+    if (this.noiseGain > 0.002) {
+      const ii = Math.round(this.noiseIdx);
       let dmin = 9; for (let k = Math.max(0, ii - 2); k <= Math.min(N - 1, ii + 2); k++) if (diam[k] < dmin) dmin = diam[k];
       thin = Math.min(1, Math.max(0, 8 * (0.7 - dmin)));
       open = Math.min(1, Math.max(0, 30 * (dmin - 0.3)));
     }
-    const turb = fric * noiseGain * 0.66 * lung * noiseMod * 1.6 * thin * open;
-
+    this.thin = thin; this.open = open;
+    const turb = fric * this.noiseGain * 0.66 * this.lung * noiseMod * 1.6 * thin * open;
+    const R = this.R, L = this.L, jR = this.jR, jL = this.jL, nR = this.nR, nL = this.nL, njR = this.njR, njL = this.njL;
+    const gRefl = 0.75, lRefl = -0.85, fade = 0.999;
     let out = 0;
-    for (let step = 0; step < 2; step++) {
+    for (let st = 0; st < 2; st++) {
       jR[0] = L[0] * gRefl + glottal;
       jL[N] = R[N - 1] * lRefl;
       for (let i = 1; i < N; i++) { const ww = refl[i] * (R[i - 1] + L[i]); jR[i] = R[i - 1] - ww; jL[i] = L[i] + ww; }
@@ -881,29 +993,82 @@ async function renderSegs(segs, opts, onProgress, job) {
       for (let k = 0; k < NOSE_LEN; k++) { nR[k] = njR[k] * fade; nL[k] = njL[k + 1] * fade; }
       out += nR[NOSE_LEN - 1];
       if (turb !== 0) {
-        const ii = Math.floor(noiseIdx), dl = noiseIdx - ii;
+        const ii = Math.floor(this.noiseIdx), dl = this.noiseIdx - ii;
         if (ii + 2 < N) { const a = turb * (1 - dl) / 2, b = turb * dl / 2; R[ii + 1] += a; L[ii + 1] += a; R[ii + 2] += b; L[ii + 2] += b; }
       }
-      for (let k = transients.length - 1; k >= 0; k--) {
-        const tr = transients[k], a = 0.22 * Math.pow(2, -200 * tr.t);
+      for (let k = trs.length - 1; k >= 0; k--) {
+        const tr = trs[k], a = 0.22 * Math.pow(2, -200 * tr.t);
         R[tr.pos] += a / 2; L[tr.pos] += a / 2;
         tr.t += 1 / (2 * fs);
-        if (tr.t > 0.04) transients.splice(k, 1);
+        if (tr.t > 0.04) trs.splice(k, 1);
       }
     }
-    sim[n] = out * 0.25;
-    if (n % frameEvery === 0) frames.push({ t: time, d: Float32Array.from(diam), velum, voice: intensity, noise: noiseGain * thin * open, ni: noiseIdx, f0: freq, seg });
+    return out * 0.25;
+  }
+  frame(t, seg) { return { t, d: Float32Array.from(this.diam), velum: this.velum, voice: this.intensity, noise: this.noiseGain * this.thin * this.open, ni: this.noiseIdx, f0: this.freq, seg }; }
+}
+const simRate = (outFs, opts) => Math.round(outFs * (opts.size || 1) * (1 + 0.07 * (opts.larynx || 0)));
+
+// ---------- Render (asíncrono, por bloques) ----------
+async function renderSegs(segs, opts, onProgress, job) {
+  const outFs = 48000, fs = simRate(outFs, opts);
+  const total = planGestures(segs) + 0.1;
+  const nSim = Math.ceil(total * fs), sim = new Float32Array(nSim);
+  const track = opts.f0Track || null, baseF0 = opts.f0;
+  const v = new VoiceSim(fs, opts);
+  v.setGlide(track ? 0.022 : 0.035);
+  v.diam.set(segs[0].shape);
+  if (track) { const k = track.findIndex(x => x > 0); if (k >= 0) v.f0s = track[k]; }
+  const frames = [], frameEvery = Math.round(fs * 0.01);
+  let seg = 0, lastYield = performance.now();
+  for (let n = 0; n < nSim; n++) {
+    if ((n & 4095) === 0 && performance.now() - lastYield > 35) {
+      if (onProgress) onProgress(n / nSim);
+      await tick(); lastYield = performance.now();
+      if (job && job.cancelled) throw new Error('cancel');
+    }
+    const time = n / fs;
+    while (seg < segs.length - 1 && time >= segs[seg].start + segs[seg].dur) seg++;
+    const s = segs[seg], local = (time - s.start) / s.dur;
+    let shape = s.shape;
+    if (s.affric && local > 0.45) shape = s.fricShape;
+    if (s.tap && (local < 0.12 || local > 0.8)) shape = s.openShape;
+    if (s.trill && Math.sin(2 * Math.PI * 27 * (time - s.start)) < -0.2) shape = s.openShape;
+    v.tg = shape;
+    v.velT = s.velumLate && local > 0.55 ? s.velumLate : s.velum;
+    v.voiceT = s.voice; v.lungT = s.lung;
+    let ng = 0, idx = null, br = 0.5;
+    if (s.noise) {
+      idx = s.noise.index; br = s.noise.bright;
+      if (!s.plosive) ng = s.noise.gain;
+      else if (s.affric && local > 0.45) ng = s.noise.gain;
+      else if (local > 0.85) ng = s.noise.gain;
+    }
+    const prv = segs[seg - 1];
+    if (prv && prv.plosive && prv.noise && !prv.affric && time - s.start < 0.03) {
+      idx = prv.noise.index; br = prv.noise.bright; ng = prv.noise.gain * (1 - (time - s.start) / 0.03);
+    }
+    v.ng = ng; v.nIdx = idx; v.nBright = br;
+    if (track) {
+      const fi = time * 100, i0 = fi | 0, v0 = track[i0] || 0, v1 = track[i0 + 1] || 0;
+      const x = v0 && v1 ? v0 + (v1 - v0) * (fi - i0) : (v0 || v1);
+      v.f0T = x > 0 ? x : v.f0s;
+    } else v.f0T = baseF0 * (s.f0 || 1);
+    sim[n] = v.step();
+    if (n % frameEvery === 0) frames.push(v.frame(time, seg));
   }
   if (onProgress) onProgress(1);
-
   const nOut = Math.floor(nSim * outFs / fs), out = new Float32Array(nOut), ratio = fs / outFs;
   for (let n = 0; n < nOut; n++) { const x = n * ratio, i = Math.floor(x), f = x - i; out[n] = (sim[i] || 0) * (1 - f) + (sim[i + 1] || 0) * f; }
+  normalize(out, outFs);
+  return { audio: out, sampleRate: outFs, segs, frames, duration: nOut / outFs };
+}
+function normalize(out, outFs) {
   let hp = 0, px = 0, peak = 1e-9;
   const kh = Math.exp(-2 * Math.PI * 70 / outFs);
-  for (let n = 0; n < nOut; n++) { const x = out[n]; hp = kh * (hp + x - px); px = x; out[n] = hp; if (isFinite(hp) && Math.abs(hp) > peak) peak = Math.abs(hp); }
+  for (let n = 0; n < out.length; n++) { const x = out[n]; hp = kh * (hp + x - px); px = x; out[n] = hp; if (isFinite(hp) && Math.abs(hp) > peak) peak = Math.abs(hp); }
   const g = 1 / peak, sat = Math.tanh(1.3);
-  for (let n = 0; n < nOut; n++) { const v = Math.tanh(out[n] * g * 1.3) / sat * 0.92; out[n] = isFinite(v) ? v : 0; }
-  return { audio: out, sampleRate: outFs, segs, frames, duration: nOut / outFs };
+  for (let n = 0; n < out.length; n++) { const v = Math.tanh(out[n] * g * 1.3) / sat * 0.92; out[n] = isFinite(v) ? v : 0; }
 }
 
 function toWav(chans, fs) {
@@ -1046,22 +1211,41 @@ const EXAMPLES = [
   '¿Dónde está la biblioteca?',
   'Uno, dos, tres, cuatro, cinco.',
 ];
+const ADV0 = { rough: 0, fry: 0, bright: 0.5, twang: 0, nasal: 0, larynx: 0 };
 const PRESETS = {
-  'Hombre':  { f0: 110, size: 1.0,  tense: 0.62, breath: 0.1, vibrato: 0.2, expressivity: 1, center: 52 },
-  'Mujer':   { f0: 205, size: 1.16, tense: 0.55, breath: 0.25, vibrato: 0.25, expressivity: 1.1, center: 64 },
-  'Niño':    { f0: 280, size: 1.32, tense: 0.5, breath: 0.2, vibrato: 0.2, expressivity: 1.2, center: 67 },
-  'Gigante': { f0: 62,  size: 0.8,  tense: 0.72, breath: 0.15, vibrato: 0.1, expressivity: 0.8, center: 43 },
-  'Susurro': { f0: 140, size: 1.08, tense: 0.0, breath: 1.0, vibrato: 0, expressivity: 0.6, center: 57 },
-  'Robot':   { f0: 120, size: 1.0,  tense: 0.95, breath: 0, vibrato: 0, expressivity: 0, center: 52 },
+  'Hombre':  Object.assign({ f0: 110, size: 1.0,  tense: 0.62, breath: 0.1, vibrato: 0.2, expressivity: 1, center: 52, body: 0 }, ADV0),
+  'Mujer':   Object.assign({ f0: 205, size: 1.16, tense: 0.55, breath: 0.25, vibrato: 0.25, expressivity: 1.1, center: 64, body: 1 }, ADV0),
+  'Niño':    Object.assign({ f0: 280, size: 1.32, tense: 0.5, breath: 0.2, vibrato: 0.2, expressivity: 1.2, center: 67, body: 2 }, ADV0),
+  'Gigante': Object.assign({ f0: 62,  size: 0.8,  tense: 0.72, breath: 0.15, vibrato: 0.1, expressivity: 0.8, center: 43, body: -1 }, ADV0, { fry: 0.2, rough: 0.15, larynx: -0.6, bright: 0.35 }),
+  'Rockero': Object.assign({ f0: 135, size: 1.0,  tense: 0.82, breath: 0.15, vibrato: 0.3, expressivity: 1.2, center: 55, body: 0.2 }, ADV0, { rough: 0.5, fry: 0.1, bright: 0.75, twang: 0.45 }),
+  'Susurro': Object.assign({ f0: 140, size: 1.08, tense: 0.0, breath: 1.0, vibrato: 0, expressivity: 0.6, center: 57, body: 0.5 }, ADV0),
+  'Robot':   Object.assign({ f0: 120, size: 1.0,  tense: 0.95, breath: 0, vibrato: 0, expressivity: 0, center: 52, body: 0 }, ADV0, { bright: 0.8, twang: 0.5 }),
 };
+const BODY_PTS = [[-1, 62, 0.8, 43], [0, 110, 1.0, 52], [1, 205, 1.16, 64], [2, 280, 1.32, 67]];
+function bodyVals(b) {
+  let k = 0; while (k < BODY_PTS.length - 2 && b > BODY_PTS[k + 1][0]) k++;
+  const [x0, fa, sa, ca] = BODY_PTS[k], [x1, fb, sb, cb] = BODY_PTS[k + 1], t = Math.max(0, Math.min(1, (b - x0) / (x1 - x0)));
+  return { f0: Math.round(fa * Math.pow(fb / fa, t)), size: +(sa + (sb - sa) * t).toFixed(2), center: Math.round(ca + (cb - ca) * t) };
+}
+const bodyName = b => b < -0.5 ? 'gigante' : b < 0.35 ? 'hombre' : b < 0.65 ? 'andrógino' : b < 1.4 ? 'mujer' : 'niño';
+const ADV_KEYS = Object.keys(ADV0);
+const advOf = p => Object.fromEntries(ADV_KEYS.map(k => [k, p[k]]));
+const pct = v => (v * 100).toFixed(0) + '%';
 const SLIDERS = [
-  { k: 'f0', label: 'Tono', min: 50, max: 400, step: 1, fmt: v => v + ' Hz', speakOnly: true },
-  { k: 'speed', label: 'Velocidad', min: 0.5, max: 1.8, step: 0.05, fmt: v => v.toFixed(2) + '×', speakOnly: true },
-  { k: 'size', label: 'Largo del tracto', min: 0.75, max: 1.45, step: 0.01, fmt: v => (17 / v).toFixed(1) + ' cm', midiHide: true },
-  { k: 'tense', label: 'Tensión vocal', min: 0, max: 1, step: 0.01, fmt: v => v < 0.3 ? 'soplada' : v > 0.8 ? 'presionada' : 'modal', midiHide: true },
-  { k: 'expressivity', label: 'Entonación', min: 0, max: 2, step: 0.05, fmt: v => v === 0 ? 'plana' : (v * 100).toFixed(0) + '%', speakOnly: true },
-  { k: 'vibrato', label: 'Vibrato', min: 0, max: 1, step: 0.01, fmt: v => (v * 100).toFixed(0) + '%' },
-  { k: 'breath', label: 'Aire', min: 0, max: 1, step: 0.01, fmt: v => (v * 100).toFixed(0) + '%' },
+  { k: 'body', label: 'Cuerpo', min: -1, max: 2, step: 0.01, fmt: v => bodyName(v), hide: ['midi'], on: v => Object.assign(params, bodyVals(v)) },
+  { k: 'f0', label: 'Tono', min: 50, max: 400, step: 1, fmt: v => v + ' Hz', only: ['speak'] },
+  { k: 'speed', label: 'Velocidad', min: 0.5, max: 1.8, step: 0.05, fmt: v => v.toFixed(2) + '×', only: ['speak'] },
+  { k: 'size', label: 'Largo del tracto', min: 0.75, max: 1.45, step: 0.01, fmt: v => (17 / v).toFixed(1) + ' cm', hide: ['midi'] },
+  { k: 'tense', label: 'Tensión vocal', min: 0, max: 1, step: 0.01, fmt: v => v < 0.3 ? 'soplada' : v > 0.8 ? 'presionada' : 'modal', hide: ['midi'] },
+  { k: 'expressivity', label: 'Entonación', min: 0, max: 2, step: 0.05, fmt: v => v === 0 ? 'plana' : pct(v), only: ['speak'] },
+  { k: 'vibrato', label: 'Vibrato', min: 0, max: 1, step: 0.01, fmt: pct, hide: ['beat'] },
+  { k: 'breath', label: 'Aire', min: 0, max: 1, step: 0.01, fmt: pct },
+  { k: 'bright', label: 'Brillo', min: 0, max: 1, step: 0.01, fmt: v => v < 0.4 ? 'oscuro' : v > 0.6 ? 'brillante' : 'neutro', adv: true },
+  { k: 'rough', label: 'Aspereza', min: 0, max: 1, step: 0.01, fmt: pct, adv: true },
+  { k: 'fry', label: 'Fry (voz rasposa)', min: 0, max: 1, step: 0.01, fmt: pct, adv: true },
+  { k: 'twang', label: 'Twang', min: 0, max: 1, step: 0.01, fmt: pct, adv: true },
+  { k: 'nasal', label: 'Nasalidad', min: 0, max: 1, step: 0.01, fmt: pct, adv: true },
+  { k: 'larynx', label: 'Altura de laringe', min: -1, max: 1, step: 0.01, fmt: v => v < -0.15 ? 'baja' : v > 0.15 ? 'alta' : 'normal', adv: true },
 ];
 const NOTE_ES = ['Do', 'Do♯', 'Re', 'Re♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'];
 const noteName = m => NOTE_ES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
@@ -1073,34 +1257,35 @@ function buildVoices() {
   $('voices').innerHTML = '';
   for (const name in PRESETS) {
     const b = document.createElement('button'); b.className = 'voice' + (name === preset ? ' on' : ''); b.textContent = name;
-    b.onclick = () => { preset = name; Object.assign(params, PRESETS[name]); buildVoices(); syncSliders(); if (mode === 'sing' && song && song.notes) autoTranspose(); };
+    b.onclick = () => { preset = name; Object.assign(params, PRESETS[name]); buildVoices(); syncSliders(); if (mode === 'sing' && song && song.notes) autoTranspose(); onVoiceChange(); };
     $('voices').appendChild(b);
   }
 }
+const SL_IC = { body: 'estilo', f0: 'afinacion', speed: 'velocidad', size: 'fonetica', tense: 'ajustes', expressivity: 'synth', vibrato: 'efectos', breath: 'volumen', bright: 'efectos', rough: 'efectos', fry: 'efectos', twang: 'synth', nasal: 'fonetica', larynx: 'afinacion' };
 const sliderEls = {};
-const SL_IC = { f0: 'afinacion', speed: 'velocidad', tense: 'ajustes', expressivity: 'synth', vibrato: 'efectos', breath: 'volumen' };
 SLIDERS.forEach(s => {
   const w = document.createElement('div'); w.className = 'sl';
   w.innerHTML = `<label><span>${SL_IC[s.k] ? '<img class="si" src="assets/ic/' + SL_IC[s.k] + '.webp" alt="">' : ''}${s.label}</span><b></b></label><input type="range" min="${s.min}" max="${s.max}" step="${s.step}">`;
   const inp = w.querySelector('input'), out = w.querySelector('b');
-  inp.oninput = () => { params[s.k] = +inp.value; out.textContent = s.fmt(+inp.value); preset = null; buildVoices(); };
+  inp.oninput = () => { params[s.k] = +inp.value; out.textContent = s.fmt(+inp.value); if (s.on) { s.on(+inp.value); syncSliders(); } preset = null; buildVoices(); onVoiceChange(); };
   sliderEls[s.k] = { inp, out, s, w };
-  $('sliders').appendChild(w);
+  $(s.adv ? 'advSliders' : 'sliders').appendChild(w);
 });
-function syncSliders() { for (const k in sliderEls) { const { inp, out, s, w } = sliderEls[k]; inp.value = params[k]; out.textContent = s.fmt(+params[k]); w.classList.toggle('hidden', (!!s.speakOnly && mode !== 'speak') || (!!s.midiHide && mode === 'midi')); }
+function syncSliders() { for (const k in sliderEls) { const { inp, out, s, w } = sliderEls[k]; inp.value = params[k]; out.textContent = s.fmt(+params[k]); w.classList.toggle('hidden', (!!s.only && !s.only.includes(mode)) || (!!s.hide && s.hide.includes(mode))); }
   $('voiceBlock').classList.toggle('hidden', mode === 'midi'); $('midiGlobalLbl').classList.toggle('hidden', mode !== 'midi'); $('voiceAdjLbl').classList.toggle('hidden', mode === 'midi'); }
 buildVoices(); syncSliders();
 
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   mode = t.dataset.mode;
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
-  $('speakPanel').classList.toggle('hidden', mode !== 'speak');
-  $('singPanel').classList.toggle('hidden', mode !== 'sing');
-  $('midiPanel').classList.toggle('hidden', mode !== 'midi');
-  $('roll').classList.toggle('hidden', mode === 'speak');
-  $('rollLbl').classList.toggle('hidden', mode === 'speak');
-  $('play').innerHTML = mode === 'sing' ? '<img src="assets/ic/cantar.webp" alt=""><span>Cantar</span>' : mode === 'midi' ? '<img src="assets/ic/coro.webp" alt=""><span>Interpretar</span>' : '<img src="assets/ic/play.webp" alt=""><span>Hablar</span>';
-  stop(); syncSliders();
+  for (const m of MODES) $(m + 'Panel').classList.toggle('hidden', mode !== m);
+  const roll = ['sing', 'tune', 'midi'].includes(mode);
+  $('roll').classList.toggle('hidden', !roll);
+  $('rollLbl').classList.toggle('hidden', !roll);
+  stop(); if (mode !== 'play') stopLive(); syncSliders(); setPlayLabel();
+  if (mode === 'tune') previewTune();
+  if (mode === 'beat') { buildSeq(); warmPads(); }
+  if (mode === 'play') { drawPad(); buildKeys(); }
   current = cache[mode] || null;
   refreshAfterRender(false);
   drawAll(null);
@@ -1149,18 +1334,23 @@ const WALL = resample(catmull([[150, 262], [146, 200], [146, 150], [158, 112], [
 const NOSEP = resample(catmull([[WALL[NOSE_START].x, WALL[NOSE_START].y], [172, 74], [222, 56], [290, 54], [340, 68]], 14), NOSE_LEN);
 const NOSE_D = Array.from({ length: NOSE_LEN }, (_, i) => { const x = 2 * i / NOSE_LEN; return Math.min(1.9, x < 1 ? 0.4 + 1.6 * x : 0.5 + 1.5 * (2 - x)); });
 const SC = 13;
-let current = null, frameIdx = 0;
-const cache = { speak: null, sing: null, midi: null };
+let current = null, frameIdx = 0, liveFrame = null, live = null;
+const MODES = ['speak', 'tune', 'sing', 'midi', 'play', 'beat'];
+const cache = { speak: null, tune: null, sing: null, midi: null, play: null, beat: null };
 
 function drawHead() {
   const { ctx, w, h } = fitCanvas($('head'));
   ctx.clearRect(0, 0, w, h);
+  const f = mode === 'play' && !src ? liveFrame : (current && current.frames[frameIdx]);
+  drawHeadOn(ctx, w, h, f);
+  readouts(f);
+}
+function drawHeadOn(ctx, w, h, f) {
   const s = Math.min(w / 400, h / 300); ctx.save(); ctx.translate((w - 400 * s) / 2, (h - 300 * s) / 2); ctx.scale(s, s);
   ctx.strokeStyle = COL.line; ctx.lineWidth = 1.4; ctx.beginPath();
   catmull([[120, 300], [118, 250], [96, 200], [92, 130], [118, 60], [190, 22], [270, 22], [318, 40], [344, 70], [352, 72], [372, 96], [358, 104], [346, 108], [350, 116], [352, 126], [344, 132], [348, 146], [340, 160], [318, 182], [270, 196], [230, 214], [214, 300]], 8)
     .forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
-  const f = current && current.frames[frameIdx];
-  const d = f ? f.d : (current ? current.segs[0].shape : profile(NEUTRAL));
+  const d = f ? f.d : (current && current.segs[0].shape ? current.segs[0].shape : profile(NEUTRAL));
   const velum = f ? f.velum : 0.3;
   const inner = WALL.map((p, i) => ({ x: p.x - p.nx * d[i] * SC, y: p.y - p.ny * d[i] * SC }));
   ctx.beginPath(); inner.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
@@ -1199,13 +1389,15 @@ function drawHead() {
   ctx.fillText('glotis', WALL[0].x - 50, WALL[0].y + 10); ctx.fillText('velo', vp.x - 34, vp.y + 4);
   ctx.fillText('labios', 336, 128); ctx.fillText('nariz', 296, 46);
   ctx.restore();
+}
+function readouts(f) {
   if (f) {
-    const sg = current.segs[f.seg];
+    const sg = f.seg != null && current ? current.segs[f.seg] : null;
     $('r-f0').textContent = f.voice > 0.05 ? Math.round(f.f0) + ' Hz' : '—';
     $('r-voz').textContent = Math.round(Math.min(1, f.voice) * 100) + '%';
     $('r-fric').textContent = Math.round(Math.min(1, f.noise) * 100) + '%';
     $('r-velo').textContent = f.velum > 0.1 ? 'abierto' : 'cerrado';
-    $('phon').textContent = sg && sg.p !== '_' ? '/' + sg.ipa + '/' + (sg.word ? ' · ' + sg.word : '') : 'pausa';
+    $('phon').textContent = f.label != null ? f.label : sg && sg.p !== '_' ? '/' + sg.ipa + '/' + (sg.word ? ' · ' + sg.word : '') : 'pausa';
   }
 }
 
@@ -1229,11 +1421,13 @@ function scoreDur() {
   if (current) return current.duration;
   if (mode === 'sing' && song && song.notes) return song.len + 0.4;
   if (mode === 'midi' && midi) { const [a, b] = midiRegion(); return b - a + 0.4; }
+  if (mode === 'tune' && tunePrev) return tunePrev.total;
   return 1;
 }
 function scoreWidth() {
   const base = $('scroller').clientWidth, dur = scoreDur();
-  if (!current && !(mode === 'sing' && song && song.notes) && !(mode === 'midi' && midi)) return base;
+  if (!current && !(mode === 'sing' && song && song.notes) && !(mode === 'midi' && midi) && !(mode === 'tune' && tunePrev)) return base;
+  if (mode === 'play' && live && !src) return base;
   const pps = Math.min(150, Math.max(30, 9000 / dur));
   return Math.max(base, Math.min(9000, dur * pps));
 }
@@ -1245,10 +1439,15 @@ function drawScore(t) {
   const dur = scoreDur(), W = tl.w, x = s => s / dur * W;
   if (rl && mode === 'sing' && song && song.notes) drawRoll(rl, x);
   if (rl && mode === 'midi' && midi) drawMidiRoll(rl, x);
+  if (rl && mode === 'tune' && tunePrev) drawNoteRoll(rl, x, tunePrev.notes, tunePrev.oct * 12);
+  if (mode === 'play' && live && !src) { drawLiveScore(tl, sc); return; }
   if (!current) {
     tl.ctx.fillStyle = COL.muted; tl.ctx.font = '12px "IBM Plex Mono", monospace';
     const msg = mode === 'sing' ? (song ? 'escribe la letra y pulsa Cantar' : 'carga una canción para empezar')
-      : mode === 'midi' ? (midi ? 'elige las voces y pulsa Interpretar' : 'carga un archivo MIDI para empezar') : 'escribe algo y pulsa Hablar';
+      : mode === 'midi' ? (midi ? 'elige las voces y pulsa Interpretar' : 'carga un archivo MIDI para empezar')
+      : mode === 'tune' ? 'escribe la letra, elige una melodía y pulsa Cantar'
+      : mode === 'play' ? 'toca una tecla o arrastra en el mapa de vocales para hacer sonar la voz'
+      : mode === 'beat' ? 'arma un ritmo en la grilla y pulsa Reproducir' : 'escribe algo y pulsa Hablar';
     tl.ctx.fillText(msg, 12, 36);
   } else {
     const ctx = tl.ctx;
@@ -1683,7 +1882,8 @@ function buildDrumSegs(notes, total) {
     rest(st - t);
     const next = hits[i + 1] ? hits[i + 1].start - 0.035 : total + 0.3;
     const sum = pat.reduce((s, x) => s + x[1], 0), sc = Math.min(1, Math.max(0.02, next - t) / sum);
-    pat.forEach(([p, d]) => push({ p, dur: Math.max(0.008, d * sc), ipa: C[p] ? C[p].ipa : p, level: 0.55 + 0.45 * h.level }));
+    const nm = ['Bombo', 'Caja', 'Hi-hat', 'Platillo', 'Golpe'][DRUM(h.midi).k];
+    pat.forEach(([p, d]) => push({ p, dur: Math.max(0.008, d * sc), ipa: C[p] ? C[p].ipa : p, level: 0.55 + 0.45 * h.level, word: nm }));
   });
   rest(Math.max(0, total - t) + 0.3);
   return segs;
@@ -1703,7 +1903,7 @@ async function renderMidiMix(j) {
       pt.lines.forEach((line, li) => {
         const ns = clip(line); if (!ns.length) return;
         const pr = PRESETS[pt.cfg.voice];
-        const opts = Object.assign({}, pr, { vibrato: params.vibrato, breath: Math.max(pr.breath, params.breath * 0.5), f0Track: trackFor(ns, pt.cfg.oct, len) });
+        const opts = Object.assign({}, pr, advOf(params), { vibrato: params.vibrato, breath: Math.max(pr.breath, params.breath * 0.5), f0Track: trackFor(ns, pt.cfg.oct, len) });
         jobs.push({ part: i, line: li, segs: buildSongSegs(midiSlots(ns, pt), len), opts, gain: pt.cfg.vol * (pt.lines.length > 1 ? 0.75 : 1) });
       });
     }
@@ -1732,16 +1932,543 @@ async function renderMidiMix(j) {
   return { audio: mono, audioL: Lc, audioR: Rc, sampleRate: 48000, segs: fr.res.segs, frames: fr.res.frames, duration: outLen / 48000, voices: jobs.length, focusName: midi.parts[fr.jb.part].name, views };
 }
 
+// =====================================================================
+// BOTONES Y CAMBIOS DE VOZ
+// =====================================================================
+function setPlayLabel() {
+  const b = $('play');
+  const rec = mode === 'play' && live && live.rec;
+  const [ic, tx] = { speak: ['play', 'Hablar'], tune: ['cantar', 'Cantar'], sing: ['cantar', 'Cantar'], midi: ['coro', 'Interpretar'], beat: ['play', 'Reproducir ritmo'], play: rec ? ['detener', 'Terminar toma'] : ['grabar', 'Grabar toma'] }[mode];
+  b.innerHTML = `<img src="assets/ic/${ic}.webp" alt=""><span>${tx}</span>`;
+  b.classList.toggle('rec', !!rec);
+}
+let voiceTimer = 0;
+function onVoiceChange() {
+  if (mode === 'tune') previewTune();
+  if (live) {
+    clearTimeout(voiceTimer);
+    voiceTimer = setTimeout(() => {
+      if (!live) return;
+      const fs = simRate(live.ctx.sampleRate, params);
+      if (fs !== live.v.fs) restartLive(); else live.v.setOpts(params);
+      if (mode === 'play') buildKeys();
+    }, 120);
+  }
+  if (mode === 'beat') { hitCache.clear(); warmPads(); }
+}
+
+// =====================================================================
+// CANTAR LETRA: melodías por estado de ánimo
+// =====================================================================
+// [nota MIDI, pulsos]. Todas originales salvo «Estrellita» (melodía tradicional, dominio público).
+const TUNES = [
+  { id: 'alegre', name: 'Alegre', bpm: 112, phrases: [
+    [[64, 1], [64, .5], [65, .5], [67, 1], [67, 1], [69, .5], [67, .5], [64, 1], [60, 2]],
+    [[62, 1], [62, .5], [64, .5], [65, 1], [64, 1], [62, 1], [60, 1], [62, 2]],
+    [[64, 1], [67, 1], [72, 1.5], [71, .5], [69, 1], [67, 1], [65, 1], [64, 2]],
+    [[65, 1], [64, .5], [62, .5], [60, 1], [64, 1], [62, 1.5], [59, .5], [60, 3]]] },
+  { id: 'melancolica', name: 'Melancólica', bpm: 74, phrases: [
+    [[57, 1], [60, 1], [64, 2], [62, 1], [60, 1], [59, 2]],
+    [[57, 1], [59, 1], [60, 1], [62, 1], [64, 1.5], [62, .5], [60, 2]],
+    [[64, 1], [65, 1], [67, 1.5], [65, .5], [64, 1], [62, 1], [60, 2]],
+    [[62, 1], [60, 1], [59, 1], [56, 1], [57, 4]]] },
+  { id: 'sonadora', name: 'Soñadora', bpm: 84, phrases: [
+    [[62, 1.5], [64, .5], [65, 1], [69, 1], [67, 2], [65, 2]],
+    [[64, 1], [65, 1], [67, 1], [64, 1], [62, 4]],
+    [[69, 1.5], [67, .5], [65, 1], [64, 1], [65, 1], [67, 1], [69, 2]],
+    [[72, 1], [69, 1], [67, 1], [65, 1], [64, 1], [62, 3]]] },
+  { id: 'cuna', name: 'Canción de cuna', bpm: 80, phrases: [
+    [[64, 1], [67, 1], [69, 1], [67, 2], [64, 1]],
+    [[62, 1], [64, 1], [65, 1], [64, 3]],
+    [[64, 1], [67, 1], [72, 1], [71, 2], [67, 1]],
+    [[69, 1], [67, 1], [62, 1], [60, 3]]] },
+  { id: 'epica', name: 'Épica', bpm: 116, phrases: [
+    [[62, .5], [62, .5], [62, 1], [65, 1], [69, 1], [67, .5], [65, .5], [64, 1], [62, 2]],
+    [[65, .5], [65, .5], [65, 1], [69, 1], [72, 1], [70, 1], [69, 3]],
+    [[74, 1], [72, .5], [70, .5], [69, 1], [67, 1], [65, 1], [64, 1], [62, 1], [61, 1]],
+    [[62, .5], [64, .5], [65, 1], [64, 1], [62, 1], [61, 1], [62, 3]]] },
+  { id: 'estrellita', name: 'Estrellita (tradicional)', bpm: 96, phrases: [
+    [[60, 1], [60, 1], [67, 1], [67, 1], [69, 1], [69, 1], [67, 2]],
+    [[65, 1], [65, 1], [64, 1], [64, 1], [62, 1], [62, 1], [60, 2]],
+    [[67, 1], [67, 1], [65, 1], [65, 1], [64, 1], [64, 1], [62, 2]],
+    [[67, 1], [67, 1], [65, 1], [65, 1], [64, 1], [64, 1], [62, 2]]] },
+];
+let tunePrev = null;
+function buildTune() {
+  const tune = TUNES.find(t => t.id === $('tune').value) || TUNES[0];
+  const beat = 60 / (+$('tbpm').value || tune.bpm), key = +$('tkey').value;
+  const lines = $('tlyrics').value.split('\n').map(l => l.trim()).filter(l => /[a-zñáéíóúü0-9]/i.test(l));
+  const all = tune.phrases.flat().map(n => n[0]).sort((a, b) => a - b), med = all[all.length >> 1] + key;
+  const oct = Math.max(-3, Math.min(2, Math.round(((params.center ?? 52) - med) / 12)));
+  const count = lines.length || tune.phrases.length;
+  let t = 0.3; const notes = [], slots = [];
+  for (let i = 0; i < count; i++) {
+    const ph = tune.phrases[i % tune.phrases.length];
+    const pn = ph.map(([m, b]) => { const n = { start: t, end: t + b * beat * 0.96, midi: m + key, level: 0.85 }; t += b * beat; return n; });
+    let syls = lines.length ? lyricsSyllables(lines[i]) : [];
+    if (!syls.length) syls = pn.map(() => LA);
+    slots.push(...assignSyllables(pn, syls));
+    notes.push(...pn);
+    if (i < count - 1) t += beat * 0.25;
+  }
+  return { notes, slots, total: t + 0.35, oct, name: tune.name };
+}
+function previewTune() {
+  try { tunePrev = buildTune(); } catch (e) { tunePrev = null; }
+  const n = lyricsSyllables($('tlyrics').value).length;
+  $('tsyl').textContent = n ? n + ' sílabas' : 'vacía → «la»';
+  if (mode === 'tune') drawAll(null);
+}
+function initTune() {
+  $('tune').innerHTML = TUNES.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+  const upd = () => { $('vTbpm').textContent = $('tbpm').value + ' bpm'; const k = +$('tkey').value; $('vTkey').textContent = (k > 0 ? '+' : '') + k + ' st'; };
+  $('tune').onchange = () => { const t = TUNES.find(x => x.id === $('tune').value); $('tbpm').value = t.bpm; upd(); previewTune(); };
+  ['tbpm', 'tkey'].forEach(id => $(id).addEventListener('input', () => { upd(); previewTune(); }));
+  $('tlyrics').addEventListener('input', previewTune);
+  $('tbpm').value = TUNES[0].bpm; upd(); previewTune();
+}
+function drawNoteRoll(o, x, notes, tr) {
+  const { ctx, h } = o;
+  let lo = Infinity, hi = -Infinity; notes.forEach(n => { lo = Math.min(lo, n.midi + tr); hi = Math.max(hi, n.midi + tr); });
+  lo -= 2; hi += 2; if (hi - lo < 12) { const c = (hi + lo) / 2; lo = c - 6; hi = c + 6; }
+  const y = m => h - 8 - (m - lo) / (hi - lo) * (h - 22);
+  ctx.strokeStyle = COL.line; ctx.lineWidth = 1; ctx.fillStyle = COL.muted; ctx.font = '10px "IBM Plex Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  for (let m = Math.ceil(lo); m <= hi; m++) if (m % 12 === 0 || m % 12 === 7) { ctx.beginPath(); ctx.moveTo(0, y(m)); ctx.lineTo(o.w, y(m)); ctx.stroke(); ctx.fillText(noteName(m), 4, y(m) - 6); }
+  notes.forEach(n => {
+    const x0 = x(n.start), x1 = x(n.end), yy = y(n.midi + tr);
+    ctx.fillStyle = COL.accent; ctx.globalAlpha = 0.75; ctx.fillRect(x0, yy - 4, Math.max(2, x1 - x0), 8); ctx.globalAlpha = 1;
+    if (n.label && x1 - x0 > 6) { ctx.fillStyle = COL.ink; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.fillText(n.label, x0, yy - 11); }
+  });
+}
+
+// =====================================================================
+// BEATBOX: pads y secuenciador
+// =====================================================================
+const BEAT_ROWS = [
+  { id: 'k', name: 'Bombo', midi: 36, say: '«pu»' },
+  { id: 's', name: 'Caja', midi: 38, say: '«kʃ»' },
+  { id: 'h', name: 'Hi-hat', midi: 42, say: '«ts»' },
+  { id: 'o', name: 'Hat abierto', midi: 46, say: '«tsss»' },
+  { id: 'c', name: 'Platillo', midi: 49, say: '«tʃʃʃ»' },
+  { id: 't', name: 'Tom', midi: 45, say: '«do»' },
+];
+const PATTERNS = {
+  'Básico': { k: [0, 8], s: [4, 12], h: [0, 2, 4, 6, 8, 10, 12, 14] },
+  'Hip hop': { k: [0, 3, 8, 10], s: [4, 12], h: [0, 2, 4, 6, 8, 10, 12], o: [14] },
+  'Dembow': { k: [0, 4, 8, 12], s: [3, 6, 11, 14], h: [2, 10] },
+  'Rock': { k: [0, 6, 8, 10], s: [4, 12], h: [2, 4, 6, 8, 10, 12, 14], c: [0] },
+  'Cumbia': { k: [0, 8], s: [6, 14], h: [0, 2, 3, 4, 6, 8, 10, 11, 12, 14], t: [4, 12] },
+  'Vacío': {},
+};
+let beatGrid = {}, beatTimer = 0;
+function setPattern(name) {
+  const p = PATTERNS[name] || {};
+  beatGrid = Object.fromEntries(BEAT_ROWS.map(r => [r.id, Array.from({ length: 16 }, (_, i) => (p[r.id] || []).includes(i))]));
+}
+function buildSeq() {
+  const box = $('seq'); box.innerHTML = '';
+  for (const r of BEAT_ROWS) {
+    const l = document.createElement('span'); l.className = 'rl'; l.textContent = r.name; box.appendChild(l);
+    for (let i = 0; i < 16; i++) {
+      const b = document.createElement('button');
+      b.className = (i % 4 === 0 ? 'q' : '') + (beatGrid[r.id][i] ? ' on' : '');
+      b.dataset.step = i; b.setAttribute('aria-label', `${r.name}, paso ${i + 1}`); b.setAttribute('aria-pressed', beatGrid[r.id][i]);
+      b.onclick = () => {
+        beatGrid[r.id][i] = !beatGrid[r.id][i];
+        b.classList.toggle('on', beatGrid[r.id][i]); b.setAttribute('aria-pressed', beatGrid[r.id][i]);
+        if (beatGrid[r.id][i]) playHit(r);
+        beatChanged();
+      };
+      box.appendChild(b);
+    }
+  }
+}
+function beatChanged() {
+  if (src && current && current.kind === 'beat') { clearTimeout(beatTimer); beatTimer = setTimeout(() => { if (mode === 'beat') go(0); }, 650); }
+}
+let lastStep = -1;
+function markStep(t) {
+  const st = t == null || !current || current.kind !== 'beat' ? -1 : Math.floor((t - current.loop[0]) / current.stepDur) % 16;
+  if (st === lastStep) return; lastStep = st;
+  $('seq').querySelectorAll('button').forEach(b => b.classList.toggle('now', +b.dataset.step === st));
+}
+const beatOpts = () => Object.assign({}, params, { f0: Math.max(70, (params.f0 || 110) * 0.85), vibrato: 0, breath: 0 });
+const hitCache = new Map();
+async function hitBuffer(r) {
+  const key = r.id + JSON.stringify(beatOpts());
+  if (hitCache.has(key)) return hitCache.get(key);
+  const p = (async () => {
+    const res = await renderSegs(buildDrumSegs([{ start: 0.15, end: 0.4, midi: r.midi, level: 1 }], 0.55), beatOpts());
+    const ctx = getCtx(), a = Math.floor(0.08 * res.sampleRate), len = res.audio.length - a;
+    const b = ctx.createBuffer(1, len, res.sampleRate); b.getChannelData(0).set(res.audio.subarray(a));
+    return b;
+  })();
+  hitCache.set(key, p);
+  return p;
+}
+function warmPads() { (async () => { for (const r of BEAT_ROWS) { try { await hitBuffer(r); } catch (e) {} } })(); }
+async function playHit(r) {
+  const ctx = getCtx(); if (ctx.state === 'suspended') ctx.resume();
+  const pad = $('pads').querySelector(`[data-id="${r.id}"]`);
+  if (pad) { pad.classList.add('hit'); setTimeout(() => pad.classList.remove('hit'), 140); }
+  const b = await hitBuffer(r);
+  const s = ctx.createBufferSource(); s.buffer = b; const g = ctx.createGain(); g.gain.value = 0.8; s.connect(g); g.connect(ctx.destination); s.start();
+}
+async function renderBeat(j) {
+  const bpm = +$('bbpm').value, bars = +$('bbars').value, stepDur = 60 / bpm / 4, t0 = 0.25;
+  const notes = [];
+  for (let bar = 0; bar < bars; bar++) for (let i = 0; i < 16; i++) for (const r of BEAT_ROWS) if (beatGrid[r.id][i]) {
+    const st = t0 + (bar * 16 + i) * stepDur;
+    notes.push({ start: st, end: st + stepDur, midi: r.midi, level: i % 4 === 0 ? 1 : 0.75 });
+  }
+  if (!notes.length) throw new Error('la grilla está vacía');
+  notes.sort((a, b) => a.start - b.start);
+  const loopEnd = t0 + bars * 16 * stepDur;
+  const res = await renderSegs(buildDrumSegs(notes, loopEnd + 0.1), beatOpts(), p => { setProg(p); setStatus('armando el ritmo ' + Math.round(p * 100) + '%'); }, j);
+  return Object.assign(res, { loop: [t0, loopEnd], stepDur, bars, bpm });
+}
+function initBeat() {
+  $('bpat').innerHTML = Object.keys(PATTERNS).map(n => `<option>${n}</option>`).join('');
+  setPattern('Básico');
+  $('bpat').onchange = () => { setPattern($('bpat').value); buildSeq(); beatChanged(); };
+  $('bclear').onclick = () => { setPattern('Vacío'); $('bpat').value = 'Vacío'; buildSeq(); };
+  const upd = () => { $('vBbpm').textContent = $('bbpm').value + ' bpm'; $('vBbars').textContent = $('bbars').value; };
+  ['bbpm', 'bbars'].forEach(id => $(id).addEventListener('input', () => { upd(); beatChanged(); }));
+  upd();
+  $('pads').innerHTML = BEAT_ROWS.map((r, i) => `<button class="pad" data-id="${r.id}"><span>${r.name}</span><small>${i + 1} · ${r.say}</small></button>`).join('');
+  $('pads').querySelectorAll('.pad').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); playHit(BEAT_ROWS.find(r => r.id === b.dataset.id)); }));
+  buildSeq();
+}
+
+// =====================================================================
+// TOCAR EN VIVO
+// =====================================================================
+const VPAD = { i: [0.08, 0.17], e: [0.3, 0.47], a: [0.52, 0.84], o: [0.76, 0.47], u: [0.92, 0.17] };
+const livePos = { x: 0.52, y: 0.84 }, padTrail = [];
+let held = [], kbOct = 0, bend = 0;
+function padShape(x, y, out) {
+  let ws = 0; out.fill(0);
+  for (const v in VPAD) {
+    const [px, py] = VPAD[v], d2 = (x - px) ** 2 + (y - py) ** 2, w = 1 / (d2 * d2 + 1e-5);
+    ws += w; const s = VSHAPE[v]; for (let i = 0; i < N; i++) out[i] += s[i] * w;
+  }
+  for (let i = 0; i < N; i++) out[i] /= ws;
+  const lc = +$('plips').value;
+  if (lc > 0) for (let i = 39; i < N; i++) out[i] *= 1 - lc * (i >= 41 ? 1 : 0.6);
+  return out;
+}
+function nearestVowel() { let best = 'a', bd = 9; for (const v in VPAD) { const d = (livePos.x - VPAD[v][0]) ** 2 + (livePos.y - VPAD[v][1]) ** 2; if (d < bd) { bd = d; best = v; } } return best; }
+const keyBase = () => 12 * Math.round(((params.center ?? 52) - 6) / 12);
+const midiHz = m => 440 * Math.pow(2, (m - 69) / 12);
+
+function startLive() {
+  if (live) return live;
+  const ctx = getCtx(); if (ctx.state === 'suspended') ctx.resume();
+  const out = ctx.sampleRate, fs = simRate(out, params);
+  const v = new VoiceSim(fs, params);
+  v.setGlide(+$('pglide').value);
+  v.f0T = v.f0s = midiHz(keyBase() + 7);
+  const node = ctx.createScriptProcessor(1024, 0, 1);
+  const an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0.2;
+  const gain = ctx.createGain(); gain.gain.value = 0.9;
+  node.connect(gain); gain.connect(ctx.destination); gain.connect(an);
+  const tg = new Float64Array(N);
+  const L = { ctx, v, node, an, gain, ratio: fs / out, acc: 0, prev: 0, cur: 0, hp: 0, px: 0, env: 0.3, kh: Math.exp(-2 * Math.PI * 70 / out), rec: null, recFrames: null, recT: 0, sr: out, tg };
+  node.onaudioprocess = e => {
+    const o = e.outputBuffer.getChannelData(0), vv = L.v;
+    padShape(livePos.x, livePos.y, L.tg); vv.tg = L.tg;
+    vv.velT = +$('pvel').value + 0.01;
+    const sounding = held.length > 0 || $('pdrone').checked;
+    vv.voiceT = 1; vv.lungT = sounding ? 1 : 0; vv.ng = 0; vv.nIdx = null;
+    const note = held.length ? held[held.length - 1] : keyBase() + 7;
+    vv.f0T = midiHz(note + bend);
+    const sat = Math.tanh(1.3);
+    for (let n = 0; n < o.length; n++) {
+      L.acc += L.ratio;
+      while (L.acc >= 1) { L.prev = L.cur; L.cur = vv.step(); L.acc -= 1; }
+      let x = L.prev + (L.cur - L.prev) * L.acc;
+      L.hp = L.kh * (L.hp + x - L.px); L.px = x; x = L.hp;
+      const a = Math.abs(x); L.env = a > L.env ? a : Math.max(0.15, L.env * 0.99997);
+      const y = Math.tanh(x / L.env * 1.3) / sat * 0.85;
+      o[n] = isFinite(y) ? y : 0;
+    }
+    liveFrame = Object.assign(vv.frame(0, null), { label: sounding ? `/${nearestVowel()}/ · ${noteName(Math.round(note + bend))}` : 'silencio' });
+    if (L.rec) {
+      L.rec.push(Float32Array.from(o));
+      L.recT += o.length / L.sr;
+      while (L.nextF < L.recT) { L.recFrames.push(Object.assign({}, liveFrame, { t: L.nextF, seg: 0 })); L.nextF += 0.01; }
+    }
+  };
+  live = L;
+  $('plive').textContent = 'sonido encendido';
+  liveLoop();
+  return L;
+}
+function stopLive() {
+  if (!live) return;
+  if (live.rec) finishTake();
+  try { live.node.disconnect(); live.gain.disconnect(); } catch (e) {}
+  live.node.onaudioprocess = null;
+  live = null; liveFrame = null; held = [];
+  if ($('plive')) $('plive').textContent = 'sonido apagado';
+  document.querySelectorAll('#keys .on').forEach(k => k.classList.remove('on'));
+  setPlayLabel();
+}
+function restartLive() { const rec = live && live.rec; if (rec) finishTake(); stopLive(); startLive(); }
+let liveSpec = null;
+function liveLoop() {
+  if (!live) return;
+  if (mode === 'play') { drawHead(); drawPad(); if (!src) drawScore(null); }
+  requestAnimationFrame(liveLoop);
+}
+function drawLiveScore(tl, sc) {
+  const ctx = tl.ctx;
+  ctx.fillStyle = COL.muted; ctx.font = '12px "IBM Plex Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const f = liveFrame;
+  ctx.fillText(live && live.rec ? `● grabando ${live.recT.toFixed(1)} s` : 'en vivo · pulsa «Grabar toma» para guardar lo que toques', 12, 20);
+  if (f) { ctx.fillStyle = COL.ink; ctx.fillText(`${f.label} · ${f.voice > 0.05 ? Math.round(f.f0) + ' Hz' : '—'}`, 12, 44); }
+  // espectrograma que corre
+  const an = live.an, bins = 160, data = new Uint8Array(an.frequencyBinCount);
+  an.getByteFrequencyData(data);
+  if (!liveSpec || liveSpec.width !== 600) { liveSpec = document.createElement('canvas'); liveSpec.width = 600; liveSpec.height = bins; const g = liveSpec.getContext('2d'); g.fillStyle = COL.bg; g.fillRect(0, 0, 600, bins); }
+  const g = liveSpec.getContext('2d');
+  g.drawImage(liveSpec, -2, 0);
+  const binHz = live.sr / an.fftSize, bg = hexRgb(COL.bg), ac = hexRgb(COL.accent), ink = hexRgb(COL.ink);
+  for (let b = 0; b < bins; b++) {
+    const hz = 8000 * b / bins, i = Math.min(data.length - 1, Math.round(hz / binHz));
+    let v = data[i] / 255; v = v * v;
+    const c = v < 0.6 ? bg.map((x, k) => x + (ac[k] - x) * (v / 0.6)) : ac.map((x, k) => x + (ink[k] - x) * ((v - 0.6) / 0.4));
+    g.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`; g.fillRect(598, bins - 1 - b, 2, 1);
+  }
+  sc.ctx.imageSmoothingEnabled = true; sc.ctx.drawImage(liveSpec, 0, 0, sc.w, sc.h);
+  sc.ctx.fillStyle = COL.muted; sc.ctx.font = '10px "IBM Plex Mono", monospace';
+  ['8k', '4k', '0'].forEach((l, i) => sc.ctx.fillText(l, 4, 10 + i * (sc.h - 14) / 2));
+}
+function toggleTake() {
+  const L = startLive();
+  if (L.rec) { finishTake(); return; }
+  stop();
+  L.rec = []; L.recFrames = []; L.recT = 0; L.nextF = 0;
+  setPlayLabel(); setStatus('grabando: toca algo');
+}
+function finishTake() {
+  const L = live; if (!L || !L.rec) return;
+  const len = L.rec.reduce((a, b) => a + b.length, 0);
+  if (len < L.sr * 0.3) { L.rec = null; setPlayLabel(); setStatus('toma muy corta, no se guardó'); return; }
+  const audio = new Float32Array(len); let o = 0; for (const c of L.rec) { audio.set(c, o); o += c.length; }
+  const dur = len / L.sr, frames = L.recFrames;
+  L.rec = null; L.recFrames = null;
+  current = { kind: 'play', audio, sampleRate: L.sr, duration: dur, frames, segs: [{ p: '_', start: 0, dur, shape: profile(NEUTRAL), ipa: '' }], key: 'P|' + Date.now(), took: 0 };
+  current.spec = spectrogram(audio, L.sr);
+  cache.play = current;
+  refreshAfterRender(false);
+  setStatus(`toma de ${dur.toFixed(1)} s · descárgala o haz un video`);
+  setPlayLabel();
+}
+function noteOn(m) { const L = startLive(); held = held.filter(x => x !== m); held.push(m); markKey(m, true); }
+function noteOff(m) { held = held.filter(x => x !== m); markKey(m, false); }
+function markKey(m, on) { const k = $('keys').querySelector(`[data-m="${m}"]`); if (k) k.classList.toggle('on', on); }
+const KEYMAP = { a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12, o: 13, l: 14, p: 15, 'ñ': 16, ';': 16 };
+function buildKeys() {
+  const box = $('keys'); if (!box) return;
+  box.innerHTML = '';
+  const base = keyBase() + kbOct * 12, W = box.clientWidth || 600, nWhite = W < 420 ? 10 : 15;
+  const whites = []; for (let m = base; whites.length < nWhite; m++) if (![1, 3, 6, 8, 10].includes(((m % 12) + 12) % 12)) whites.push(m);
+  const kw = W / nWhite, last = whites[whites.length - 1];
+  const keyFor = m => Object.keys(KEYMAP).find(k => k !== ';' && KEYMAP[k] === m - base) || '';
+  whites.forEach((m, i) => {
+    const d = document.createElement('div'); d.className = 'w'; d.dataset.m = m; d.style.left = (i * kw) + 'px'; d.style.width = (kw - 1) + 'px';
+    d.innerHTML = (m % 12 === 0 ? `<span style="opacity:.7">${noteName(m)}</span>` : '') + `<span>${keyFor(m).toUpperCase()}</span>`;
+    box.appendChild(d);
+  });
+  for (let m = base; m <= last; m++) if ([1, 3, 6, 8, 10].includes(((m % 12) + 12) % 12)) {
+    const i = whites.indexOf(m - 1);
+    const d = document.createElement('div'); d.className = 'b'; d.dataset.m = m; d.style.left = ((i + 1) * kw - kw * 0.3) + 'px'; d.style.width = (kw * 0.6) + 'px';
+    d.textContent = keyFor(m).toUpperCase(); box.appendChild(d);
+  }
+  held.forEach(m => markKey(m, true));
+}
+const ptrNote = new Map();
+function initPlay() {
+  const pad = $('vpad');
+  const setPos = e => { const r = pad.getBoundingClientRect(); livePos.x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); livePos.y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); padTrail.push([livePos.x, livePos.y]); if (padTrail.length > 40) padTrail.shift(); drawPad(); };
+  pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); setPos(e); startLive(); if (!held.length && !$('pdrone').checked) { padHold = keyBase() + kbOct * 12 + 7; held.push(padHold); } });
+  pad.addEventListener('pointermove', e => { if (e.buttons) setPos(e); });
+  const up = () => { if (padHold !== false) { const m = padHold; held = held.filter(x => x !== m); padHold = false; } };
+  pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up);
+  const kb = $('keys');
+  kb.addEventListener('pointerdown', e => { const k = e.target.closest('[data-m]'); if (!k) return; e.preventDefault(); kb.setPointerCapture(e.pointerId); const m = +k.dataset.m; ptrNote.set(e.pointerId, m); noteOn(m); });
+  kb.addEventListener('pointermove', e => {
+    if (!ptrNote.has(e.pointerId)) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY), k = el && el.closest && el.closest('#keys [data-m]');
+    if (k && +k.dataset.m !== ptrNote.get(e.pointerId)) { noteOff(ptrNote.get(e.pointerId)); const m = +k.dataset.m; ptrNote.set(e.pointerId, m); noteOn(m); }
+  });
+  const kup = e => { if (ptrNote.has(e.pointerId)) { noteOff(ptrNote.get(e.pointerId)); ptrNote.delete(e.pointerId); } };
+  kb.addEventListener('pointerup', kup); kb.addEventListener('pointercancel', kup);
+  window.addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('textarea, input[type=text], select')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (mode === 'beat' && /^[1-6]$/.test(k)) { playHit(BEAT_ROWS[+k - 1]); return; }
+    if (mode !== 'play' || e.repeat) return;
+    if (k === 'z' || k === 'x') { held.forEach(m => markKey(m, false)); held = []; kbOct = Math.max(-2, Math.min(2, kbOct + (k === 'z' ? -1 : 1))); buildKeys(); return; }
+    if (k in KEYMAP) { e.preventDefault(); noteOn(keyBase() + kbOct * 12 + KEYMAP[k]); }
+  });
+  window.addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (mode === 'play' && k in KEYMAP) noteOff(keyBase() + kbOct * 12 + KEYMAP[k]); });
+  const lbl = () => { $('vPlips').textContent = +$('plips').value < 0.05 ? 'abiertos' : +$('plips').value > 0.95 ? 'cerrados' : pct(+$('plips').value); $('vPvel').textContent = +$('pvel').value < 0.03 ? 'cerrado' : 'abierto'; $('vPglide').textContent = Math.round(+$('pglide').value * 1000) + ' ms'; };
+  ['plips', 'pvel', 'pglide'].forEach(id => $(id).addEventListener('input', () => { lbl(); if (id === 'pglide' && live) live.v.setGlide(+$('pglide').value); }));
+  $('pdrone').addEventListener('change', () => { if ($('pdrone').checked) startLive(); });
+  lbl();
+  $('pmidi').onclick = async () => {
+    if (!navigator.requestMIDIAccess) { $('pmidiInfo').textContent = 'este navegador no permite MIDI aquí (prueba en Chrome o Edge)'; return; }
+    try {
+      const acc = await navigator.requestMIDIAccess();
+      const hook = () => { let n = 0; acc.inputs.forEach(inp => { n++; inp.onmidimessage = onMidi; }); $('pmidiInfo').textContent = n ? `MIDI conectado (${n} ${n === 1 ? 'entrada' : 'entradas'})` : 'no encontré teclados MIDI conectados'; };
+      acc.onstatechange = hook; hook();
+    } catch (e) { $('pmidiInfo').textContent = 'el visor o el navegador no dio permiso para MIDI'; }
+  };
+}
+let padHold = false;
+function onMidi(ev) {
+  const [st, a, b] = ev.data, hi = st & 0xF0;
+  if (hi === 0x90 && b > 0) { noteOn(a); }
+  else if (hi === 0x80 || hi === 0x90) noteOff(a);
+  else if (hi === 0xE0) bend = (((b << 7) | a) - 8192) / 8192 * 2;
+  else if (hi === 0xB0 && a === 1 && live) live.v.vib = b / 127;
+}
+function drawPad() {
+  const c = $('vpad'); if (!c || c.offsetParent === null) return;
+  const { ctx, w, h } = fitCanvas(c);
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = COL.line; ctx.lineWidth = 1;
+  for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(w * i / 4, 0); ctx.lineTo(w * i / 4, h); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, h * i / 4); ctx.lineTo(w, h * i / 4); ctx.stroke(); }
+  ctx.fillStyle = COL.muted; ctx.font = '10px "IBM Plex Mono", monospace'; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+  ctx.fillText('anterior', 6, h - 14); ctx.textAlign = 'right'; ctx.fillText('posterior', w - 6, h - 14);
+  ctx.textAlign = 'left'; ctx.fillText('cerrada', 6, 4); ctx.fillText('abierta', 6, h - 28);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '600 18px "IBM Plex Mono", monospace';
+  for (const v in VPAD) { const [x, y] = VPAD[v]; ctx.fillStyle = COL.ink; ctx.globalAlpha = 0.85; ctx.fillText(v, x * w, y * h); }
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = COL.accent; ctx.lineWidth = 1.5; ctx.beginPath();
+  padTrail.forEach(([x, y], i) => i ? ctx.lineTo(x * w, y * h) : ctx.moveTo(x * w, y * h)); ctx.globalAlpha = 0.35; ctx.stroke(); ctx.globalAlpha = 1;
+  const on = live && liveFrame && liveFrame.voice > 0.05;
+  ctx.beginPath(); ctx.arc(livePos.x * w, livePos.y * h, on ? 11 : 9, 0, Math.PI * 2);
+  ctx.fillStyle = on ? COL.accent : COL.panel; ctx.fill(); ctx.strokeStyle = COL.accent; ctx.lineWidth = 2; ctx.stroke();
+}
+
+// =====================================================================
+// VIDEO VERTICAL 9:16
+// =====================================================================
+let videoJob = null;
+async function recordVideo() {
+  if (!current || videoJob) return;
+  const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  if (!window.MediaRecorder || !cv.captureStream) { setStatus('este navegador no puede grabar video'); return; }
+  const mime = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m));
+  if (!mime) { setStatus('este navegador no puede grabar video'); return; }
+  stop(); if (mode === 'play' && live) stopLive();
+  const ctx = getCtx(); await ctx.resume();
+  const g = cv.getContext('2d'), dest = ctx.createMediaStreamDestination(), an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0.6;
+  const cur = current, stereo = !!cur.audioL;
+  const loops = cur.loop ? Math.max(1, Math.round(8 / (cur.loop[1] - cur.loop[0]))) : 0;
+  const total = cur.loop ? cur.loop[0] + loops * (cur.loop[1] - cur.loop[0]) + 0.4 : cur.duration;
+  const buf = ctx.createBuffer(stereo ? 2 : 1, cur.audio.length, cur.sampleRate);
+  if (stereo) { buf.getChannelData(0).set(cur.audioL); buf.getChannelData(1).set(cur.audioR); } else buf.getChannelData(0).set(cur.audio);
+  const s = ctx.createBufferSource(); s.buffer = buf;
+  if (cur.loop) { s.loop = true; s.loopStart = cur.loop[0]; s.loopEnd = cur.loop[1]; }
+  const mix = ctx.createGain(); s.connect(mix);
+  let os = null;
+  if (cur.kind === 'sing' && song && +$('orig').value > 0) {
+    os = ctx.createBufferSource(); os.buffer = $('karaoke').checked && song.kara ? song.kara : song.buf;
+    const og = ctx.createGain(); og.gain.value = +$('orig').value; os.connect(og); og.connect(mix);
+  }
+  mix.connect(dest); mix.connect(ctx.destination); mix.connect(an);
+  const stream = cv.captureStream(30); dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6e6 }), chunks = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const jobV = videoJob = { cancel: false };
+  $('vid').disabled = true; $('stop').disabled = false;
+  const when = ctx.currentTime + 0.25;
+  rec.start(500);
+  s.start(when); if (os) os.start(when, song.start, song.len);
+  const draw = () => {
+    const t = ctx.currentTime - when;
+    let ft = t; if (cur.loop && ft > cur.loop[1]) ft = cur.loop[0] + (ft - cur.loop[0]) % (cur.loop[1] - cur.loop[0]);
+    drawVideoFrame(g, W, H, cur, Math.max(0, ft), Math.max(0, t) / total, an);
+    setProg(Math.max(0, Math.min(1, t / total))); setStatus('grabando video ' + Math.round(Math.max(0, Math.min(1, t / total)) * 100) + '%');
+    if (t >= total || jobV.cancel) {
+      try { s.stop(); } catch (e) {} try { os && os.stop(); } catch (e) {}
+      setTimeout(() => rec.stop(), 250); return;
+    }
+    requestAnimationFrame(draw);
+  };
+  draw();
+  await new Promise(r => rec.onstop = r);
+  videoJob = null; $('vid').disabled = false; $('stop').disabled = true; setProg(0);
+  if (jobV.cancel) { setStatus('video cancelado'); return; }
+  const ext = mime.startsWith('video/mp4') ? 'mp4' : 'webm', blob = new Blob(chunks, { type: mime.split(';')[0] });
+  const name = 'desafinando-' + cur.kind + '.' + ext;
+  const api = window.claude && claude.use ? await claude.use('downloads').catch(() => null) : null;
+  if (api) {
+    try { await api.save({ filename: name, data: blob }); setStatus(`video ${ext.toUpperCase()} guardado`); }
+    catch (e) { setStatus(e && e.code === 'declined' ? 'descarga cancelada' : 'no se pudo guardar el video aquí'); }
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+  setStatus(`video ${ext.toUpperCase()} listo`);
+}
+const KIND_TITLE = { speak: 'habla', tune: 'canta', sing: 'canta', midi: 'coro', play: 'en vivo', beat: 'beatbox' };
+const LOGO = new Image(); LOGO.src = 'assets/logo.webp';
+const BADGE = new Image(); BADGE.src = 'assets/vb-badge.webp';
+function drawVideoFrame(g, W, H, cur, t, prog, an) {
+  g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
+  const glow = (x, y, r, c) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); };
+  glow(120, 80, 900, 'rgba(177,77,255,.32)'); glow(W, 200, 800, 'rgba(62,224,255,.16)'); glow(W / 2, H + 100, 900, 'rgba(255,79,184,.16)');
+  if (LOGO.complete && LOGO.naturalWidth) { const lw = 720, lh = lw / 2; g.drawImage(LOGO, (W - lw) / 2, 24, lw, lh); }
+  else { g.fillStyle = COL.ink; g.textAlign = 'center'; g.font = '700 96px "Fredoka", sans-serif'; g.fillText('DesaFinando', W / 2, 220); }
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillStyle = COL.muted; g.font = '500 34px "Fredoka", sans-serif';
+  g.fillText('voz hecha de aire · ' + (KIND_TITLE[cur.kind] || ''), W / 2, 420);
+  const fi = Math.min(cur.frames.length - 1, Math.max(0, Math.floor(t / 0.01))), f = cur.frames[fi];
+  g.save(); g.translate(0, 440); drawHeadOn(g, W, 760, f); g.restore();
+  let seg = null; if (cur.segs) { const k = f && f.seg != null ? f.seg : -1; seg = cur.segs[k] || null; }
+  let word = '', ph = '';
+  if (seg && seg.p !== '_') { word = seg.word || ''; ph = seg.ipa ? '/' + seg.ipa + '/' : ''; }
+  if (cur.kind === 'play' && f) { word = f.label || ''; ph = ''; }
+  g.fillStyle = COL.ink; g.font = '700 104px "Fredoka", sans-serif'; g.fillText(word, W / 2, 1320);
+  g.fillStyle = COL.accent; g.font = '500 58px "IBM Plex Mono", monospace'; g.fillText(ph, W / 2, 1405);
+  const data = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(data);
+  const bars = 48, bw = (W - 160) / bars, top = 1450, hh = 250;
+  const grad = g.createLinearGradient(80, 0, W - 80, 0); grad.addColorStop(0, '#3ee0ff'); grad.addColorStop(0.5, '#b14dff'); grad.addColorStop(1, '#ff4fb8');
+  g.fillStyle = grad;
+  for (let i = 0; i < bars; i++) {
+    const lo = Math.floor(Math.pow(i / bars, 2) * 380) + 2, hi = Math.floor(Math.pow((i + 1) / bars, 2) * 380) + 3;
+    let m = 0; for (let k = lo; k < hi; k++) m = Math.max(m, data[k]);
+    const bh = Math.max(6, (m / 255) ** 1.4 * hh);
+    g.globalAlpha = 0.4 + 0.6 * (m / 255); g.fillRect(80 + i * bw + 3, top + hh - bh, bw - 6, bh);
+  }
+  g.globalAlpha = 1;
+  if (f) { g.fillStyle = COL.muted; g.font = '500 32px "IBM Plex Mono", monospace'; g.fillText((f.voice > 0.05 ? Math.round(f.f0) + ' Hz' : '— Hz') + '   ·   velo ' + (f.velum > 0.1 ? 'abierto' : 'cerrado'), W / 2, 1765); }
+  g.fillStyle = COL.line; g.fillRect(80, 1800, W - 160, 10);
+  g.fillStyle = grad; g.fillRect(80, 1800, (W - 160) * Math.max(0, Math.min(1, prog)), 10);
+  if (BADGE.complete && BADGE.naturalWidth) g.drawImage(BADGE, W / 2 - 230, 1838, 52, 52);
+  g.fillStyle = COL.muted; g.font = '500 28px "Fredoka", sans-serif'; g.textAlign = 'left'; g.fillText('Vibarachokit · Estudio Creativo', W / 2 - 166, 1874);
+}
+
 // ---------- render / reproducción ----------
 let src = null, origSrc = null, origGain = null, startAt = 0, offset = 0, raf = 0;
 const setStatus = s => { $('status').textContent = s; };
 const keyNow = () => mode === 'speak'
   ? 'S|' + $('text').value + JSON.stringify(params)
+  : mode === 'tune' ? 'T|' + $('tlyrics').value + $('tune').value + $('tbpm').value + '|' + $('tkey').value + JSON.stringify(params)
+  : mode === 'beat' ? 'B|' + JSON.stringify(beatGrid) + $('bbpm').value + '|' + $('bbars').value + JSON.stringify(params)
+  : mode === 'play' ? (current && current.kind === 'play' ? current.key : '')
   : mode === 'midi'
-  ? 'M|' + (midi ? midi.name + JSON.stringify(midi.parts.map(pt => pt.cfg)) + midiRegion().join('-') : '') + params.vibrato + '|' + params.breath
+  ? 'M|' + (midi ? midi.name + JSON.stringify(midi.parts.map(pt => pt.cfg)) + midiRegion().join('-') : '') + JSON.stringify(advOf(params)) + params.vibrato + '|' + params.breath
   : 'C|' + $('lyrics').value + JSON.stringify(params) + $('transpose').value + '|' + $('autotune').value + '|' + (song ? song.start + '-' + song.end + (song.stale ? 'x' : '') : '');
 
 async function go(from = 0) {
+  if (mode === 'play') { toggleTake(); return; }
   stop();
   if (mode === 'speak' && !$('text').value.trim()) return;
   if (mode === 'sing' && !song) { $('file').click(); return; }
@@ -1756,6 +2483,11 @@ async function go(from = 0) {
       const t0 = performance.now();
       let res;
       if (mode === 'midi') res = await renderMidiMix(j);
+      else if (mode === 'tune') {
+        const tn = buildTune(); tunePrev = tn;
+        res = await renderSegs(buildSongSegs(tn.slots, tn.total), Object.assign({}, params, { f0Track: trackFor(tn.notes, tn.oct, tn.total) }), p => { setProg(p); setStatus('cantando ' + Math.round(p * 100) + '%'); }, j);
+        res.tune = tn;
+      } else if (mode === 'beat') res = await renderBeat(j);
       else {
         let segs, opts = Object.assign({}, params);
         if (mode === 'speak') segs = textToSegments($('text').value, params);
@@ -1778,12 +2510,16 @@ async function go(from = 0) {
   finally { $('play').disabled = false; }
 }
 function refreshAfterRender(status) {
-  if (!current) { $('ipa').textContent = ''; $('dl').disabled = true; specImg = null; return; }
+  if (!current) { $('ipa').textContent = ''; $('dl').disabled = true; $('vid').disabled = true; specImg = null; return; }
   specImg = buildSpecImage(current.spec);
   $('dl').disabled = false;
   if (current.kind === 'speak') $('ipa').textContent = '[' + current.segs.map(s => (s.stress ? 'ˈ' : '') + s.ipa).join('') + ']';
   else if (current.kind === 'midi') $('ipa').textContent = `${current.voices} ${current.voices === 1 ? 'voz' : 'voces'} · tracto visible: ${current.focusName}`;
+  else if (current.kind === 'tune') $('ipa').textContent = current.tune.notes.map(n => n.label || '').filter(l => l && l !== '~').join(' ');
+  else if (current.kind === 'beat') $('ipa').textContent = `${current.bars} ${current.bars === 1 ? 'compás' : 'compases'} · ${current.bpm} bpm · se repite hasta detener`;
+  else if (current.kind === 'play') $('ipa').textContent = 'toma grabada en vivo';
   else $('ipa').textContent = song && song.notes ? song.notes.map(n => n.label || '').filter(l => l && l !== '~').join(' ') : '';
+  $('vid').disabled = false;
   if (status) setStatus(`${current.duration.toFixed(1)} s · sintetizado en ${current.took.toFixed(1)} s`);
 }
 function playBuffer(from) {
@@ -1802,13 +2538,16 @@ function playBuffer(from) {
     origSrc.connect(origGain); origGain.connect(ctx.destination);
     origSrc.start(when, song.start + from, Math.max(0.01, song.len - from));
   }
+  if (current.loop) { src.loop = true; src.loopStart = current.loop[0]; src.loopEnd = current.loop[1]; }
   src.start(when, from);
   const mine = src;
   src.onended = () => { if (src === mine) { stop(); frameIdx = current.frames.length - 1; drawAll(null); } };
   $('stop').disabled = false;
   const loop = () => {
     if (src !== mine) return;
-    const t = Math.max(0, offset + ctx.currentTime - startAt);
+    let t = Math.max(0, offset + ctx.currentTime - startAt);
+    if (current.loop && t > current.loop[1]) { const [a, b] = current.loop; t = a + (t - a) % (b - a); }
+    if (current.kind === 'beat') markStep(t);
     frameIdx = Math.min(current.frames.length - 1, Math.max(0, Math.floor(t / 0.01)));
     drawAll(t);
     const sw = $('scroller'), px = t / scoreDur() * scoreWidth();
@@ -1822,14 +2561,16 @@ function stop() {
   [src, origSrc].forEach(s => { if (s) { try { s.onended = null; s.stop(); } catch (e) {} } });
   src = null; origSrc = null; origGain = null;
   cancelAnimationFrame(raf); $('stop').disabled = true; $('play').disabled = false; setProg(0);
+  if (mode === 'beat') markStep(null);
 }
 
 $('play').onclick = () => go(0);
-$('stop').onclick = () => { stop(); drawAll(null); };
+$('stop').onclick = () => { if (videoJob) { videoJob.cancel = true; return; } stop(); if (mode === 'play') stopLive(); drawAll(null); };
+$('vid').onclick = () => recordVideo();
 $('dl').onclick = async () => {
   if (!current) return;
   let chans = current.audioL ? [current.audioL, current.audioR] : [current.audio];
-  let name = current.kind === 'midi' ? 'desafinando-coro.wav' : 'desafinando-voz.wav';
+  let name = { midi: 'desafinando-coro.wav', tune: 'desafinando-cancion.wav', beat: 'desafinando-beatbox.wav', play: 'desafinando-en-vivo.wav' }[current.kind] || 'desafinando-voz.wav';
   const og = +$('orig').value;
   if (current.kind === 'sing' && song && og > 0) {
     setStatus('mezclando…');
@@ -1842,7 +2583,7 @@ $('dl').onclick = async () => {
     let pk = 1e-9;
     for (let i = 0; i < len; i++) { L[i] = current.audio[i] * 0.8 + a[i]; R[i] = current.audio[i] * 0.8 + b[i]; pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i])); }
     const gn = pk > 0.98 ? 0.98 / pk : 1; for (let i = 0; i < len; i++) { L[i] *= gn; R[i] *= gn; }
-    chans = [L, R]; name = 'desafinando-cancion.wav'; setStatus('listo');
+    chans = [L, R]; name = 'desafinando-cancion-mp3.wav'; setStatus('listo');
   }
   const wav = new Uint8Array(toWav(chans, current.sampleRate));
   const api = window.claude && claude.use ? await claude.use('downloads').catch(() => null) : null;
@@ -1871,34 +2612,33 @@ function zipOne(name, data) {
 }
 $('text').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(0); } });
 $('lyrics').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(0); } });
+$('tlyrics').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(0); } });
 ['timeline', 'roll', 'spec'].forEach(id => $(id).addEventListener('click', e => {
   if (!current || current.key !== keyNow()) { if (current) go(0); return; }
   const r = $(id).getBoundingClientRect(), t = (e.clientX - r.left) / r.width * scoreDur();
   stop(); playBuffer(Math.max(0, Math.min(current.duration - 0.05, t)));
 }));
-window.addEventListener('resize', () => drawAll(null));
+window.addEventListener('resize', () => { drawAll(null); if (mode === 'play') { drawPad(); buildKeys(); } });
+initTune(); initBeat(); initPlay(); setPlayLabel();
 drawAll(null);
-</script>
-
-<script>
-// ===== DesaFinando: tema, ayuda, instalación =====
+// ===== DesaFinando: tema y ayuda =====
 (function () {
   const root = document.documentElement;
   function setTheme(t) {
     root.dataset.theme = t;
     try { localStorage.setItem('df-theme', t); } catch (e) {}
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'light' ? '#f5f0ff' : '#120a26';
-    try { readColors(); if (current && current.spec) specImg = buildSpecImage(current.spec); drawAll(null); } catch (e) {}
+    try { readColors(); if (current && current.spec) specImg = buildSpecImage(current.spec); liveSpec = null; drawAll(null); if (mode === 'play') drawPad(); } catch (e) {}
   }
-  document.getElementById('themeBtn').onclick = () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+  $('themeBtn').onclick = () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
   setTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
-
-  const dlg = document.getElementById('help');
-  document.getElementById('helpBtn').onclick = () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); };
-  document.getElementById('helpClose').onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
+  const dlg = $('help');
+  $('helpBtn').onclick = () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); };
+  $('helpClose').onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
-  let deferred = null; const ib = document.getElementById('installBtn');
+  // instalación como app (PWA)
+  let deferred = null; const ib = $('installBtn');
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; ib.classList.remove('hidden'); });
   ib.onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; ib.classList.add('hidden'); };
   window.addEventListener('appinstalled', () => ib.classList.add('hidden'));
@@ -1906,8 +2646,8 @@ drawAll(null);
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let seen = false; try { seen = localStorage.getItem('df-ios-hint') === '1'; } catch (e) {}
   if (ios && !standalone && !seen) {
-    const h = document.getElementById('iosHint'); h.classList.remove('hidden');
-    document.getElementById('iosClose').onclick = () => { h.classList.add('hidden'); try { localStorage.setItem('df-ios-hint', '1'); } catch (e) {} };
+    const h = $('iosHint'); h.classList.remove('hidden');
+    $('iosClose').onclick = () => { h.classList.add('hidden'); try { localStorage.setItem('df-ios-hint', '1'); } catch (e) {} };
   }
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
