@@ -1,7 +1,7 @@
 {
   "name": "DesaFinando · ¡El talento es opcional!",
   "short_name": "DesaFinando",
-  "description": "Una voz sintética hecha de aire que habla, canta tus canciones y forma un coro MIDI. Creado por Vibarachokit (Ibar Araya) · Estudio Creativo Vibarachokit.",
+  "description": "Una voz sintética hecha de aire que habla, canta tus canciones, forma un coro MIDI, hace beatbox y se toca en vivo. Creado por Vibarachokit (Ibar Araya) · Estudio Creativo Vibarachokit.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
