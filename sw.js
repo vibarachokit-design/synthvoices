@@ -1,4 +1,4 @@
-const CACHE = 'desafinando-v2';
+const CACHE = 'desafinando-v3';
 const CORE = ["./", "index.html", "manifest.json", "assets/apple-touch-icon.png", "assets/favicon.png", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png", "assets/logo.webp", "assets/vb-badge.webp", "assets/vb-full.webp", "assets/ic/acordes.webp", "assets/ic/afinacion.webp", "assets/ic/ajustes.webp", "assets/ic/cantar.webp", "assets/ic/cargar.webp", "assets/ic/config.webp", "assets/ic/coro.webp", "assets/ic/descargar.webp", "assets/ic/detectar.webp", "assets/ic/detener.webp", "assets/ic/efectos.webp", "assets/ic/estilo.webp", "assets/ic/exportar.webp", "assets/ic/fonetica.webp", "assets/ic/grabar.webp", "assets/ic/pausa.webp", "assets/ic/play.webp", "assets/ic/synth.webp", "assets/ic/tema.webp", "assets/ic/velocidad.webp", "assets/ic/volumen.webp"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
